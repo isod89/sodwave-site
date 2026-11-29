@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to Patchroom · Sodwave</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#E7E9EC">
+<link rel="icon" href="/assets/v4/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<link rel="stylesheet" href="/assets/site-v4.css?v=20261114">
+<style>
+  .cn{min-height:100vh;display:grid;place-items:center;padding:40px 20px}
+  .cn-card{max-width:520px;width:100%;background:#fff;border-radius:18px;padding:40px 36px;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 24px 60px rgba(22,24,27,.14);text-align:center}
+  .cn-card img{width:72px;height:72px;border-radius:18px}
+  .cn-card h1{font-size:30px;line-height:1.15;margin:20px 0 10px}
+  .cn-card p{color:var(--ink-2);font-size:17px;line-height:1.5;margin:0 auto 8px;max-width:400px}
+  .cn-card .small{font-size:14px;color:var(--ink-3);margin-top:18px}
+  .cn-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF6A2B;margin-right:8px;vertical-align:1px}
+  .cn-ok .cn-dot{background:#1ECC70}.cn-err .cn-dot{background:#E5484D}
+</style>
+</head>
+<body class="lang-en">
+<main class="cn">
+  <div class="cn-card" id="card">
+    <img src="/assets/v4/patchroom-icon.png" alt="" width="72" height="72">
+    <h1 id="h"><span class="en">Signing you in…</span><span class="fr">Connexion…</span></h1>
+    <p id="p"><span class="en">One moment.</span><span class="fr">Un instant.</span></p>
+    <p class="small"><a href="/patchroom/">Patchroom</a> · <a href="/">Sodwave</a></p>
+  </div>
+</main>
+<script>
+(function () {
+  var fr = /^fr/i.test(navigator.language || '');
+  try { var l = localStorage.getItem('sw_lang'); if (l === 'fr' || l === 'en') fr = l === 'fr'; } catch (e) {}
+  document.body.className = fr ? 'lang-fr' : 'lang-en';
+  document.documentElement.lang = fr ? 'fr' : 'en';
+  var token = (location.hash || '').replace(/^#/, '');
+  // the token leaves the address bar at once (history, a shared screenshot)
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  var card = document.getElementById('card');
+  function say(kind, en, enP, frH, frP) {
+    card.className = 'cn-card ' + (kind === 'ok' ? 'cn-ok' : 'cn-err');
+    document.getElementById('h').innerHTML = '<span class="cn-dot"></span><span class="en"></span><span class="fr"></span>';
+    document.querySelector('#h .en').textContent = en;
+    document.querySelector('#h .fr').textContent = frH;
+    document.getElementById('p').innerHTML = '<span class="en"></span><span class="fr"></span>';
+    document.querySelector('#p .en').textContent = enP;
+    document.querySelector('#p .fr').textContent = frP;
+  }
+  if (!/^[a-f0-9]{64}$/.test(token)) {
+    say('err', 'This link is incomplete', 'Open the link from the email again, or type the 6-digit code in Patchroom.',
+      'Ce lien est incomplet', 'Rouvre le lien du courriel, ou tape le code à 6 chiffres dans Patchroom.');
+    return;
+  }
+  fetch('api/index.php?r=approve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token }), credentials: 'omit' })
+    .then(function (r) { return r.json().catch(function () { return {}; }); })
+    .then(function (j) {
+      if (j && j.ok) say('ok', 'You are signed in', 'Go back to Patchroom: it is connected to your Sodwave account. You can close this page.',
+        'Tu es connecté', 'Retourne dans Patchroom : il est connecté à ton compte Sodwave. Tu peux fermer cette page.');
+      else say('err', 'This link no longer works', 'It works once, for 15 minutes. Ask for a new email in Patchroom, or type the code it gave you.',
+        'Ce lien ne fonctionne plus', 'Il marche une seule fois, pendant 15 minutes. Redemande un courriel dans Patchroom, ou tape le code reçu.');
+    })
+    .catch(function () {
+      say('err', 'No connection', 'Check your internet connection, then open the link again.', 'Pas de connexion', 'Vérifie ta connexion internet, puis rouvre le lien.');
+    });
+})();
+</script>
+</body>
+</html>
