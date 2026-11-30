@@ -3,280 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sodwave: free instruments, firmware and studios</title>
-<meta name="description" content="Free, open-source firmware that turns the M-VAVE FM-1, the SMK-37 and the Donner Pocket X into new instruments, and two free studios: Kraken in the browser and LEVIATHAN for Windows.">
-<meta name="theme-color" content="#E7E9EC">
+<title>Sodwave: instruments, software, plugins and games</title>
+<meta name="description" content="Sodwave makes free instruments for the gear you already have, studios in the browser and on Windows, the Patchroom plugin for your DAW, and Patchroom, a 3D modular synth game.">
+<meta name="theme-color" content="#050608">
 <link rel="canonical" href="https://www.sodwave.com/">
-<link rel="icon" href="/assets/v4/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/v5/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sodwave">
-<meta property="og:title" content="Sodwave: free instruments, firmware and studios">
-<meta property="og:description" content="Free, open-source firmware that turns the M-VAVE FM-1, the SMK-37 and the Donner Pocket X into new instruments, and two free studios: Kraken in the browser and LEVIATHAN for Windows.">
+<meta property="og:title" content="Sodwave: instruments, software, plugins and games">
+<meta property="og:description" content="Sodwave makes free instruments for the gear you already have, studios in the browser and on Windows, the Patchroom plugin for your DAW, and Patchroom, a 3D modular synth game.">
 <meta property="og:url" content="https://www.sodwave.com/">
-<meta property="og:image" content="https://www.sodwave.com/assets/v4/og.png">
+<meta property="og:image" content="https://www.sodwave.com/assets/v5/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
-<link rel="stylesheet" href="/assets/site-v4.css?v=20261114">
+<link rel="preload" href="/assets/v5/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/v5/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site-v5.css?v=20261130">
+<link rel="apple-touch-icon" href="/assets/v5/apple-touch-icon.png">
 </head>
 <body class="lang-en">
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="fr">Aller au contenu</span></a>
-<div class="brandbar"></div>
+<div class="annc"><div class="wrap"><span><span class="en">New: the Patchroom plugin 1.0.2, for VST3 and CLAP.</span><span class="fr">Nouveau : le plugin Patchroom 1.0.2, en VST3 et CLAP.</span></span> <a href="/patchroom/#plugin"><span class="en">Get it free</span><span class="fr">L’obtenir gratuitement</span></a></div></div>
 <header class="hd">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Sodwave, home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x=".5" y=".5" width="39" height="39" rx="11" fill="#16181B" stroke="#3A3F47"/><g fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M8 12.5c3.5-4 7 4 12 0s8.5 4 12 0" stroke="#FF621A"/><path d="M8 17.5c3.5-4 7 4 12 0s8.5 4 12 0" stroke="#FFC618"/><path d="M8 22.5c3.5-4 7 4 12 0s8.5 4 12 0" stroke="#1ECC70"/><path d="M8 27.5c3.5-4 7 4 12 0s8.5 4 12 0" stroke="#2E82FF"/></g></svg><b>Sodwave</b></a>
-    <nav class="nav" id="nav" aria-label="Main"><a href="/#instruments"><span class="en">Instruments</span><span class="fr">Instruments</span></a><a href="/#software"><span class="en">Software</span><span class="fr">Logiciels</span></a><a href="/#community"><span class="en">Community</span><span class="fr">Communauté</span></a><a href="/#about"><span class="en">About</span><span class="fr">À propos</span></a><a href="/#contact">Contact</a><button class="lang" id="lang" type="button">EN / FR</button></nav>
-    <a class="btn pri sm" href="/kraken/"><span class="en">Open Kraken</span><span class="fr">Ouvrir Kraken</span></a>
+    <a class="brand" href="/" aria-label="Sodwave, home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5l15.2 8.75v17.5L20 37.5 4.8 28.75v-17.5z" fill="#FF5A1F"/><path d="M8 20c2.67-7 5.33-7 8 0s5.33 7 8 0 5.33-7 8 0" fill="none" stroke="#050608" stroke-width="3.4" stroke-linecap="round"/></svg><b>SODWAVE</b></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <button class="mm-btn" type="button" aria-expanded="false" aria-controls="mm-products"><span class="en">Products</span><span class="fr">Produits</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+      <a href="/games/"><span class="en">Games</span><span class="fr">Jeux</span></a><a href="/community/"><span class="en">Community</span><span class="fr">Communauté</span></a><a href="/support/">Support</a><a href="/company/"><span class="en">Company</span><span class="fr">À propos</span></a>
+      <button class="lang" id="lang" type="button">EN / FR</button>
+    </nav>
+    <a class="btn pri sm dl" href="/support/#downloads"><span class="en">Downloads</span><span class="fr">Téléchargements</span></a>
     <button class="menu" id="menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </div>
+  <div class="mega" id="mm-products" hidden><div class="mega-in">
+  <div class="c-o"><h4><a href="/instruments/"><span class="en">Instruments · firmware</span><span class="fr">Instruments · firmware</span></a></h4><ul>
+    <li><a href="/sloop/">SLOOP <small><span class="en">FM-1 · groovebox</span><span class="fr">FM-1 · groovebox</span></small></a></li><li><a href="/clipper/">Clipper <small><span class="en">FM-1 · synthesizer</span><span class="fr">FM-1 · synthé</span></small></a></li><li><a href="/siren/">SIREN <small><span class="en">FM-1 · self-writing rave</span><span class="fr">FM-1 · rave qui s’écrit seule</span></small></a></li><li><a href="/critical/">CRITICAL <small><span class="en">FM-1 · reactor synth</span><span class="fr">FM-1 · synthé réacteur</span></small></a></li>
+    <li><a href="/sloop-pro/">SLOOP Pro <small><span class="en">SMK-37 · groovebox</span><span class="fr">SMK-37 · groovebox</span></small></a></li><li><a href="/clipper-pro/">Clipper Pro <small><span class="en">SMK-37 · synthesizer</span><span class="fr">SMK-37 · synthé</span></small></a></li><li><a href="/openpocket/">OpenPocket <small><span class="en">guitar pedals</span><span class="fr">pédales guitare</span></small></a></li>
+  </ul><a class="all" href="/instruments/"><span class="en">All instruments →</span><span class="fr">Tous les instruments →</span></a></div>
+  <div class="c-b"><h4><a href="/software/"><span class="en">Software</span><span class="fr">Logiciels</span></a></h4><ul>
+    <li><a href="/software/#kraken">Kraken <small><span class="en">DAW in the browser</span><span class="fr">DAW dans le navigateur</span></small></a></li><li><a href="/leviathan/">LEVIATHAN <small><span class="en">studio for Windows</span><span class="fr">studio pour Windows</span></small></a></li><li><a href="/lab/">Kraken LAB <small><span class="en">build instruments</span><span class="fr">crée tes instruments</span></small></a></li><li><a href="/hub/">Kraken hub <small><span class="en">songs and presets</span><span class="fr">chansons et presets</span></small></a></li>
+  </ul><a class="all" href="/software/"><span class="en">All software →</span><span class="fr">Tous les logiciels →</span></a></div>
+  <div><div class="c-g"><h4><a href="/software/#plugins">Plugins</a></h4><ul><li><a href="/patchroom/#plugin">Patchroom plugin <small><span class="en">VST3 · CLAP</span><span class="fr">VST3 · CLAP</span></small></a></li></ul></div>
+    <div class="c-y" style="margin-top:26px"><h4><a href="/games/"><span class="en">Games</span><span class="fr">Jeux</span></a></h4><ul><li><a href="/patchroom/">Patchroom <small><span class="en">3D modular synth</span><span class="fr">synthé modulaire 3D</span></small></a></li></ul></div></div>
+  <a class="feat-card" href="/patchroom/#plugin"><img src="/assets/v4/patchroom-plugin.webp" alt="" width="1280" height="800" loading="lazy"><div><small><span class="en">NEW</span><span class="fr">NOUVEAU</span></small><b><span class="en">Patchroom plugin 1.0.2</span><span class="fr">Plugin Patchroom 1.0.2</span></b></div></a>
+</div></div>
 </header>
-
-<div class="news"><div class="wrap"><img src="/assets/v4/patchroom-icon.png" alt="" width="24" height="24"><p><span class="en">New: Patchroom as a VST3 / CLAP plugin. Its racks and modules in your DAW, with instruments to play from your keyboard.</span><span class="fr">Nouveau : Patchroom en plugin VST3 / CLAP. Ses racks et ses modules dans ton DAW, avec des instruments à jouer au clavier.</span> <a href="/patchroom/#plugin"><span class="en">Get the plugin</span><span class="fr">Obtenir le plugin</span></a></p></div></div>
 <main id="main">
-
-<section class="hero">
+<section class="hx" data-hx aria-roledescription="carousel" aria-label="Sodwave news">
+  <div class="hx-bg"><img src="/assets/v4/patchroom-patch.webp" alt="" width="1920" height="1080" fetchpriority="high"><img src="/assets/v4/kraken-arrange.webp" alt="" width="1920" height="1080" loading="lazy"><img src="/assets/v4/fm1-siren.webp" alt="" width="1920" height="1080" loading="lazy"></div>
   <div class="wrap">
-    <div>
-      <h1><span class="en">Free instruments for the gear you already have.</span><span class="fr">Des instruments libres pour le matériel que tu as déjà.</span></h1>
-      <p class="lead"><span class="en">Firmware that turns small, inexpensive keyboards and pedals into new instruments, installed from the browser in minutes. And two free studios to finish the music: Kraken in the browser, LEVIATHAN for Windows.</span><span class="fr">Des firmwares qui transforment de petits claviers et pédales abordables en nouveaux instruments, installés depuis le navigateur en quelques minutes. Et deux studios gratuits pour finir la musique : Kraken dans le navigateur, LEVIATHAN pour Windows.</span></p>
-      <div class="btns"><a class="btn pri" href="#instruments"><span class="en">Find yours</span><span class="fr">Trouver le tien</span></a><a class="btn" href="/kraken/"><span class="en">Open Kraken</span><span class="fr">Ouvrir Kraken</span></a></div>
-      <p class="facts"><span><b>10</b> <span class="en">projects</span><span class="fr">projets</span></span><span><b>5</b> <span class="en">devices</span><span class="fr">appareils</span></span><span><b>3,000+</b> <span class="en">players</span><span class="fr">joueurs</span></span><span><b>GPL-3.0</b>, <span class="en">free for good</span><span class="fr">gratuit pour de bon</span></span></p>
-    </div>
-    <div class="rig" data-rig>
-      <div class="rig-stage" id="rigstage" aria-live="polite"><img src="/assets/v3/fm1-sloop.webp" alt="The FM-1 running SLOOP: four tracks on the screen" width="1624" height="990" fetchpriority="high"><img src="/assets/v3/fm1-clipper.webp" alt="The FM-1 running Clipper" width="1624" height="990" loading="lazy"><img src="/assets/v4/fm1-siren.webp" alt="The FM-1 running SIREN: a track being written" width="1624" height="990" loading="lazy"><img src="/assets/v4/fm1-critical.webp" alt="The FM-1 running CRITICAL: the reactor&#x27;s core" width="1624" height="990" loading="lazy"></div>
-      <div class="rig-tabs" role="tablist" aria-label="Firmwares for the M-VAVE FM-1"><button role="tab" type="button" aria-selected="true" aria-controls="rigstage"><b>SLOOP</b><span><span class="en">Groovebox</span><span class="fr">Groovebox</span></span></button><button role="tab" type="button" aria-selected="false" aria-controls="rigstage"><b>Clipper</b><span><span class="en">Synthesizer</span><span class="fr">Synthé</span></span></button><button role="tab" type="button" aria-selected="false" aria-controls="rigstage"><b>SIREN</b><span><span class="en">Self-writing rave</span><span class="fr">Rave qui s'écrit seule</span></span></button><button role="tab" type="button" aria-selected="false" aria-controls="rigstage"><b>CRITICAL</b><span><span class="en">Reactor synthesizer</span><span class="fr">Synthé réacteur</span></span></button></div>
-      <div class="rig-cap"><div><span class="en">SLOOP: three synths and a drum machine.</span><span class="fr">SLOOP : trois synthés et une boîte à rythmes.</span> <a href="/sloop/"><span class="en">See SLOOP</span><span class="fr">Voir SLOOP</span></a></div><div hidden><span class="en">Clipper: 23 engines, 407 sounds.</span><span class="fr">Clipper : 23 moteurs, 407 sons.</span> <a href="/clipper/"><span class="en">See Clipper</span><span class="fr">Voir Clipper</span></a></div><div hidden><span class="en">SIREN: the track writes itself.</span><span class="fr">SIREN : le morceau s'écrit tout seul.</span> <a href="/siren/"><span class="en">See SIREN</span><span class="fr">Voir SIREN</span></a></div><div hidden><span class="en">CRITICAL: the sound of a reactor core.</span><span class="fr">CRITICAL : le son d'un cœur de réacteur.</span> <a href="/critical/"><span class="en">See CRITICAL</span><span class="fr">Voir CRITICAL</span></a></div></div>
+<div class="hx-slide c-g" id="hx0" role="tabpanel"><p class="kicker"><span class="en">NEW · PLUGIN · VST3 + CLAP</span><span class="fr">NOUVEAU · PLUGIN · VST3 + CLAP</span></p><h1><span class="en">Patchroom in your DAW</span><span class="fr">Patchroom dans ton DAW</span></h1><p class="lead"><span class="en">71 modules, nine instruments to play from your keyboard and five effects for your tracks. Free for Windows.</span><span class="fr">71 modules, neuf instruments à jouer au clavier et cinq effets pour tes pistes. Gratuit pour Windows.</span></p>
+  <div class="btns"><a class="btn pri" href="/patchroom/download/Patchroom-Plugin-1.0.2-windows.zip" download><span class="en">Download free</span><span class="fr">Télécharger gratuitement</span></a><a class="btn" href="/patchroom/#plugin"><span class="en">Learn more</span><span class="fr">En savoir plus</span></a></div></div>
+<div class="hx-slide c-b" hidden id="hx1" role="tabpanel"><p class="kicker"><span class="en">SOFTWARE · IN YOUR BROWSER</span><span class="fr">LOGICIEL · DANS TON NAVIGATEUR</span></p><h1><span class="en">Make a song in a browser tab</span><span class="fr">Fais une chanson dans un onglet</span></h1><p class="lead"><span class="en">A full DAW with the real SLOOP and Clipper engines, GROOVE pads and a hub to share. Nothing to install.</span><span class="fr">Un DAW complet avec les vrais moteurs de SLOOP et Clipper, les pads GROOVE et un hub pour partager. Rien à installer.</span></p>
+  <div class="btns"><a class="btn pri" href="/kraken/"><span class="en">Open Kraken</span><span class="fr">Ouvrir Kraken</span></a><a class="btn" href="/hub/"><span class="en">Visit the hub</span><span class="fr">Visiter le hub</span></a></div></div>
+<div class="hx-slide c-o" hidden id="hx2" role="tabpanel"><p class="kicker"><span class="en">INSTRUMENTS · FIRMWARE</span><span class="fr">INSTRUMENTS · FIRMWARE</span></p><h1><span class="en">One keyboard. Four instruments.</span><span class="fr">Un clavier. Quatre instruments.</span></h1><p class="lead"><span class="en">SLOOP, Clipper, SIREN and CRITICAL turn the $60 M-VAVE FM-1 into new instruments, installed from your browser.</span><span class="fr">SLOOP, Clipper, SIREN et CRITICAL font du M-VAVE FM-1 à 60 $ de nouveaux instruments, installés depuis ton navigateur.</span></p>
+  <div class="btns"><a class="btn pri" href="/instruments/"><span class="en">Find your instrument</span><span class="fr">Trouve ton instrument</span></a><a class="btn" href="/instruments/#install"><span class="en">How it works</span><span class="fr">Comment ça marche</span></a></div></div>
+    <div class="hx-tabs" role="tablist" aria-label="Stories"><button type="button" role="tab" class="c-g" aria-controls="hx0" aria-selected="true"><i>01</i><span class="en">Patchroom plugin</span><span class="fr">Plugin Patchroom</span></button><button type="button" role="tab" class="c-b" aria-controls="hx1" aria-selected="false"><i>02</i>Kraken</button><button type="button" role="tab" class="c-o" aria-controls="hx2" aria-selected="false"><i>03</i><span class="en">FM-1 instruments</span><span class="fr">Instruments FM-1</span></button></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sh-row"><h2 class="h2"><span class="en">Explore Sodwave</span><span class="fr">Explore Sodwave</span></h2></div>
+    <div class="tiles"><a class="tile c-o" href="/instruments/"><img src="/assets/v4/fm1-siren.webp" alt="" loading="lazy"><div><small><span class="en">7 firmwares · 5 devices</span><span class="fr">7 firmwares · 5 appareils</span></small><b>Instruments</b></div></a><a class="tile c-b" href="/software/"><img src="/assets/v4/kraken-arrange.webp" alt="" loading="lazy"><div><small><span class="en">Browser · Windows</span><span class="fr">Navigateur · Windows</span></small><b><span class="en">Software</span><span class="fr">Logiciels</span></b></div></a><a class="tile c-g" href="/software/#plugins"><img src="/assets/v4/patchroom-plugin.webp" alt="" loading="lazy"><div><small>VST3 · CLAP</small><b>Plugins</b></div></a><a class="tile c-y" href="/games/"><img src="/assets/v4/patchroom-racks.webp" alt="" loading="lazy"><div><small>Windows</small><b><span class="en">Games</span><span class="fr">Jeux</span></b></div></a></div>
+  </div>
+</section>
+
+<section class="sec c-o">
+  <div class="wrap">
+    <div class="sh-row"><div><p class="kicker">Instruments</p><h2 class="h2" style="margin-top:8px"><span class="en">One $60 keyboard, four instruments</span><span class="fr">Un clavier à 60 $, quatre instruments</span></h2></div><a class="more-l" href="/instruments/"><span class="en">All instruments, SMK-37 and pedals →</span><span class="fr">Tous les instruments, SMK-37 et pédales →</span></a></div>
+    <ul class="cards"><li class="card"><img src="/assets/v4/scr-sloop.webp" alt="" width="360" height="360" loading="lazy"><div class="in">
+  <h3><a href="/sloop/">SLOOP</a><small>2.8.5</small></h3><p class="k"><span class="en">Groovebox</span><span class="fr">Groovebox</span></p>
+  <div class="row-b"><span class="st rel"><span class="en">Released</span><span class="fr">Disponible</span></span><a class="btn sm" href="https://isod89.github.io/sloop-fm1/" target="_blank" rel="noopener"><span class="en">Install</span><span class="fr">Installer</span><span class="sr-only"> SLOOP</span></a></div>
+</div></li><li class="card"><img src="/assets/v4/scr-clipper.webp" alt="" width="360" height="360" loading="lazy"><div class="in">
+  <h3><a href="/clipper/">Clipper</a><small>1.3.1</small></h3><p class="k"><span class="en">Synthesizer</span><span class="fr">Synthé</span></p>
+  <div class="row-b"><span class="st rel"><span class="en">Released</span><span class="fr">Disponible</span></span><a class="btn sm" href="https://isod89.github.io/clipper-fm1/webapp/installer/" target="_blank" rel="noopener"><span class="en">Install</span><span class="fr">Installer</span><span class="sr-only"> Clipper</span></a></div>
+</div></li><li class="card"><img src="/assets/v4/scr-siren.webp" alt="" width="360" height="360" loading="lazy"><div class="in">
+  <h3><a href="/siren/">SIREN</a><small>0.10</small></h3><p class="k"><span class="en">Self-writing rave</span><span class="fr">Rave qui s’écrit seule</span></p>
+  <div class="row-b"><span class="st exp"><span class="en">Experimental</span><span class="fr">Expérimental</span></span><a class="btn sm" href="https://isod89.github.io/siren-fm1/webapp/installer/" target="_blank" rel="noopener"><span class="en">Install</span><span class="fr">Installer</span><span class="sr-only"> SIREN</span></a></div>
+</div></li><li class="card"><img src="/assets/v4/scr-critical.webp" alt="" width="360" height="360" loading="lazy"><div class="in">
+  <h3><a href="/critical/">CRITICAL</a><small>4.0</small></h3><p class="k"><span class="en">Reactor synthesizer</span><span class="fr">Synthé réacteur</span></p>
+  <div class="row-b"><span class="st rel"><span class="en">Released</span><span class="fr">Disponible</span></span><a class="btn sm" href="https://isod89.github.io/critical-fm1/" target="_blank" rel="noopener"><span class="en">Install</span><span class="fr">Installer</span><span class="sr-only"> CRITICAL</span></a></div>
+</div></li></ul>
+  </div>
+</section>
+
+<section class="sec c-b">
+  <div class="wrap">
+    <div class="sh-row"><div><p class="kicker"><span class="en">Software</span><span class="fr">Logiciels</span></p><h2 class="h2" style="margin-top:8px"><span class="en">Two studios to finish the track</span><span class="fr">Deux studios pour finir le morceau</span></h2></div><a class="more-l" href="/software/"><span class="en">Compare the studios →</span><span class="fr">Comparer les studios →</span></a></div>
+    <div class="split">
+      <a class="panel" href="/software/#kraken"><img src="/assets/v4/kraken-arrange.webp" alt="" loading="lazy"><div><p class="kicker"><span class="en">Free in your browser</span><span class="fr">Gratuit dans ton navigateur</span></p><h3>Kraken</h3><p><span class="en">A full DAW in a tab, on a computer, tablet or phone, with the real SLOOP and Clipper engines and a hub to share.</span><span class="fr">Un DAW complet dans un onglet, sur ordinateur, tablette ou téléphone, avec les vrais moteurs de SLOOP et Clipper et un hub pour partager.</span></p></div></a>
+      <a class="panel" href="/leviathan/"><img src="/assets/v4/leviathan-mixer.webp" alt="" loading="lazy"><div><p class="kicker">Windows · alpha 0.17</p><h3>LEVIATHAN</h3><p><span class="en">A complete studio: Surge XT, sampler, VST3 and CLAP, stems and pitch correction.</span><span class="fr">Un studio complet : Surge XT, sampler, VST3 et CLAP, stems et correction de hauteur.</span></p></div></a>
     </div>
   </div>
 </section>
 
-<section class="sec" id="instruments">
+<section class="band c-y" id="games">
+  <img src="/assets/v4/patchroom-scenes.webp" alt="" loading="lazy">
   <div class="wrap">
-    <div class="sh">
-      <h2><span class="en">Start from the hardware.</span><span class="fr">Pars de ton matériel.</span></h2>
-      <p><span class="en">Each firmware runs on one device and installs from Chrome or Edge over a USB cable. Nothing to buy, no account, and you can always go back to the original firmware.</span><span class="fr">Chaque firmware tourne sur un appareil et s'installe depuis Chrome ou Edge avec un câble USB. Rien à acheter, aucun compte, et tu peux toujours revenir au firmware d'origine.</span></p>
-    </div>
-    <div class="grp">
-      <div class="grp-h"><h3>M-VAVE FM-1</h3><p><span class="en">A $60 mini MIDI keyboard with a colour screen. Four firmwares make it four different instruments.</span><span class="fr">Un mini clavier MIDI à 60 $ avec un écran couleur. Quatre firmwares en font quatre instruments différents.</span></p></div>
-      <ul class="rows">
-        <li class="row">
-          <div class="scr"><img src="/assets/v4/scr-sloop.webp" alt="" width="360" height="360" loading="lazy"></div>
-          <div><h4><a href="/sloop/">SLOOP</a><small><span class="en">Groovebox</span><span class="fr">Groovebox</span></small></h4><p><span class="en">Three synths and a drum machine you play live: 12 engines, 153 sounds, 37 kits, your samples and a song mode.</span><span class="fr">Trois synthés et une boîte à rythmes qui se jouent en live : 12 moteurs, 153 sons, 37 kits, tes samples et un mode song.</span></p></div>
-          <div class="meta"><span class="st rel"><span class="en">Released</span><span class="fr">Disponible</span></span><span class="ver">2.8.5</span></div>
-          <div class="act"><a class="btn sm" href="https://isod89.github.io/sloop-fm1/" target="_blank" rel="noopener"><span class="en">Install</span><span class="fr">Installer</span><span class="sr-only"> SLOOP</span></a></div>
-        </li>
-        <li class="row">
-          <div class="scr"><img src="/assets/v4/scr-clipper.webp" alt="" width="360" height="360" loading="lazy"></div>
-          <div><h4><a href="/clipper/">Clipper</a><small><span class="en">Synthesizer</span><span class="fr">Synthé</span></small></h4><p><span class="en">A deep synthesizer: 23 engines, 407 sounds and HYBRID, a voice with three oscillators, two filters and a mod matrix.</span><span class="fr">Un synthé profond : 23 moteurs, 407 sons et HYBRID, une voix à trois oscillateurs, deux filtres et une matrice de modulation.</span></p></div>
-          <div class="meta"><span class="st rel"><span class="en">Released</span><span class="fr">Disponible</span></span><span class="ver">1.3.1</span></div>
-          <div class="act"><a class="btn sm" href="https://isod89.github.io/clipper-fm1/webapp/installer/" target="_blank" rel="noopener"><span class="en">Install</span><span class="fr">Installer</span><span class="sr-only"> Clipper</span></a></div>
-        </li>
-        <li class="row">
-          <div class="scr"><img src="/assets/v4/scr-siren.webp" alt="" width="360" height="360" loading="lazy"></div>
-          <div><h4><a href="/siren/">SIREN</a><small><span class="en">Self-writing rave</span><span class="fr">Rave qui s'écrit seule</span></small></h4><p><span class="en">Press play and it writes the whole track, intro to drop, in 8 styles. You steer it like a DJ.</span><span class="fr">Appuie sur play et il écrit tout le morceau, de l'intro au drop, dans 8 styles. Tu le pilotes comme un DJ.</span></p></div>
-          <div class="meta"><span class="st exp"><span class="en">Experimental</span><span class="fr">Expérimental</span></span><span class="ver">0.10</span></div>
-          <div class="act"><a class="btn sm" href="https://isod89.github.io/siren-fm1/webapp/installer/" target="_blank" rel="noopener"><span class="en">Install</span><span class="fr">Installer</span><span class="sr-only"> SIREN</span></a></div>
-        </li>
-        <li class="row">
-          <div class="scr"><img src="/assets/v4/scr-critical.webp" alt="" width="360" height="360" loading="lazy"></div>
-          <div><h4><a href="/critical/">CRITICAL</a><small><span class="en">Reactor synthesizer</span><span class="fr">Synthé réacteur</span></small></h4><p><span class="en">The sound comes from a model of a nuclear core: the keys are its fuel channels, your hands pull the rods.</span><span class="fr">Le son vient du modèle d'un cœur nucléaire : les touches sont ses canaux de combustible, tes mains tirent les barres.</span></p></div>
-          <div class="meta"><span class="st rel"><span class="en">Released</span><span class="fr">Disponible</span></span><span class="ver">4.0</span></div>
-          <div class="act"><a class="btn sm" href="https://isod89.github.io/critical-fm1/" target="_blank" rel="noopener"><span class="en">Install</span><span class="fr">Installer</span><span class="sr-only"> CRITICAL</span></a></div>
-        </li>
-      </ul>
-    </div>
-    <div class="grp">
-      <div class="grp-h"><h3>M-VAVE SMK-37</h3><p><span class="en">37 velocity keys, 16 RGB pads, 4 faders and 8 knobs. Also the SMK-37 Elite, MKE-P37 and Starrykey 37 Play.</span><span class="fr">37 touches dynamiques, 16 pads RGB, 4 faders et 8 boutons. Aussi le SMK-37 Elite, le MKE-P37 et le Starrykey 37 Play.</span></p></div>
-      <ul class="rows">
-        <li class="row">
-          <div class="scr"><img src="/assets/v4/scr-smk37.webp" alt="" width="360" height="360" loading="lazy"></div>
-          <div><h4><a href="/sloop-pro/">SLOOP Pro</a><small><span class="en">Groovebox</span><span class="fr">Groovebox</span></small></h4><p><span class="en">SLOOP with 37 velocity keys, 16 RGB pads for drums and steps, faders for the mix and a full DAW mode.</span><span class="fr">SLOOP avec 37 touches dynamiques, 16 pads RGB pour la batterie et les pas, des faders pour le mix et un vrai mode DAW.</span></p></div>
-          <div class="meta"><span class="st beta"><span class="en">Beta</span><span class="fr">Bêta</span></span><span class="ver">2.8.4</span></div>
-          <div class="act"><a class="btn sm" href="https://isod89.github.io/sloop-pro/" target="_blank" rel="noopener"><span class="en">Install</span><span class="fr">Installer</span><span class="sr-only"> SLOOP Pro</span></a></div>
-        </li>
-        <li class="row">
-          <div class="scr"><img src="/assets/v4/scr-smk37-clipper.webp" alt="" width="360" height="360" loading="lazy"></div>
-          <div><h4><a href="/clipper-pro/">Clipper Pro</a><small><span class="en">Synthesizer</span><span class="fr">Synthé</span></small></h4><p><span class="en">Clipper with 37 velocity keys, pads that play notes or pick sounds, and faders for macros, envelope, tone and mix.</span><span class="fr">Clipper avec 37 touches dynamiques, des pads qui jouent les notes ou choisissent les sons, et des faders pour macros, enveloppe, timbre et mix.</span></p></div>
-          <div class="meta"><span class="st beta"><span class="en">Beta</span><span class="fr">Bêta</span></span><span class="ver">1.3</span></div>
-          <div class="act"><a class="btn sm" href="https://isod89.github.io/clipper-pro/" target="_blank" rel="noopener"><span class="en">Install</span><span class="fr">Installer</span><span class="sr-only"> Clipper Pro</span></a></div>
-        </li>
-      </ul>
-    </div>
-    <div class="grp">
-      <div class="grp-h"><h3>Donner Pocket X, M-VAVE BlackBox</h3><p><span class="en">Pocket guitar multi-effects pedals, both built on the same chip.</span><span class="fr">Des multi-effets guitare de poche, tous deux bâtis sur la même puce.</span></p></div>
-      <ul class="rows">
-        <li class="row">
-          <div class="scr"><img src="/assets/v4/scr-openpocket.webp" alt="" width="360" height="360" loading="lazy"></div>
-          <div><h4><a href="/openpocket/">OpenPocket</a><small><span class="en">Guitar multi-effects</span><span class="fr">Multi-effets guitare</span></small></h4><p><span class="en">Open-source firmware for two pocket pedals: a 12-block chain, 78 models, neural amp captures and a web editor.</span><span class="fr">Un firmware libre pour deux pédales de poche : une chaîne de 12 blocs, 78 modèles, des captures d'amplis neuronales et un éditeur web.</span></p></div>
-          <div class="meta"><span class="st poc"><span class="en">Proof of concept</span><span class="fr">Preuve de concept</span></span><span class="ver">v42</span></div>
-          <div class="act"><a class="btn sm" href="https://isod89.github.io/openpocket/" target="_blank" rel="noopener"><span class="en">Install</span><span class="fr">Installer</span><span class="sr-only"> OpenPocket</span></a></div>
-        </li>
-      </ul>
-    </div>
-    <div class="grp">
-      <div class="grp-h"><h3><span class="en">Your computer</span><span class="fr">Ton ordinateur</span></h3><p><span class="en">Two free studios: one in the browser, on any computer, tablet or phone; one for Windows. And a 3D modular synthesizer you walk into.</span><span class="fr">Deux studios gratuits : un dans le navigateur, sur ordinateur, tablette ou téléphone ; un pour Windows. Et un synthé modulaire en 3D où l'on entre.</span></p></div>
-      <ul class="rows">
-        <li class="row">
-          <div class="scr"><img src="/assets/v4/scr-kraken.webp" alt="" width="360" height="360" loading="lazy"></div>
-          <div><h4><a href="/#software">Kraken</a><small><span class="en">DAW in the browser</span><span class="fr">DAW dans le navigateur</span></small></h4><p><span class="en">A full DAW with the real SLOOP and Clipper engines, GROOVE pads, whole songs by SIREN's brain and a community hub.</span><span class="fr">Un DAW complet avec les vrais moteurs de SLOOP et Clipper, les pads GROOVE, des chansons entières par le cerveau de SIREN et un hub communautaire.</span></p></div>
-          <div class="meta"><span class="st rel"><span class="en">Released</span><span class="fr">Disponible</span></span><span class="ver"><span class="en">Web</span><span class="fr">Web</span></span></div>
-          <div class="act"><a class="btn sm" href="/kraken/"><span class="en">Open</span><span class="fr">Ouvrir</span><span class="sr-only"> Kraken</span></a></div>
-        </li>
-        <li class="row">
-          <div class="scr"><img src="/assets/v4/scr-leviathan.webp" alt="" width="360" height="360" loading="lazy"></div>
-          <div><h4><a href="/leviathan/">LEVIATHAN</a><small><span class="en">Studio for Windows</span><span class="fr">Studio pour Windows</span></small></h4><p><span class="en">A free studio for Windows: DAW, groovebox, Surge XT, sampler, VST3 and CLAP, stems and pitch correction.</span><span class="fr">Un studio gratuit pour Windows : DAW, groovebox, Surge XT, sampler, VST3 et CLAP, stems et correction de hauteur.</span></p></div>
-          <div class="meta"><span class="st alpha"><span class="en">Alpha</span><span class="fr">Alpha</span></span><span class="ver">0.17</span></div>
-          <div class="act"><a class="btn sm" href="https://github.com/isod89/LEVIATHAN/releases" target="_blank" rel="noopener"><span class="en">Download</span><span class="fr">Télécharger</span><span class="sr-only"> LEVIATHAN</span></a></div>
-        </li>
-        <li class="row">
-          <div class="scr"><img src="/assets/v4/scr-patchroom.webp" alt="" width="360" height="360" loading="lazy"></div>
-          <div><h4><a href="/patchroom/">Patchroom</a><small><span class="en">3D modular synth for Windows</span><span class="fr">Synthé modulaire 3D pour Windows</span></small></h4><p><span class="en">Walk through a modular studio: 70 modules, real cables, eight rack styles, your own modules in blocks or code, MIDI, a 360° visualizer, a Community to share it all, and a VST3 / CLAP plugin for your DAW.</span><span class="fr">Promène-toi dans un studio modulaire : 70 modules, de vrais câbles, huit styles de racks, tes propres modules en blocs ou en code, du MIDI, un visualiseur 360°, une Communauté pour tout partager, et un plugin VST3 / CLAP pour ton DAW.</span></p></div>
-          <div class="meta"><span class="st rel"><span class="en">Released</span><span class="fr">Disponible</span></span><span class="ver">1.1.0</span></div>
-          <div class="act"><a class="btn sm" href="/patchroom/download/Patchroom-1.1.0-windows.zip" download><span class="en">Download</span><span class="fr">Télécharger</span><span class="sr-only"> Patchroom</span></a></div>
-        </li>
-      </ul>
+    <p class="kicker"><span class="en">Games · free for Windows</span><span class="fr">Jeux · gratuit pour Windows</span></p>
+    <h2>Patchroom</h2>
+    <p class="lead"><span class="en">Step inside the synthesizer. Patch real cables in eight rooms, build your own modules and turn the room into a 360° visualizer.</span><span class="fr">Entre dans le synthé. Branche de vrais câbles dans huit pièces, crée tes propres modules et transforme la pièce en visualiseur 360°.</span></p>
+    <div class="stats"><div><b>70</b><span>modules</span></div><div><b>8</b><span><span class="en">rooms</span><span class="fr">pièces</span></span></div><div><b>8</b><span><span class="en">visualizers</span><span class="fr">visualiseurs</span></span></div><div><b>1.1</b><span><span class="en">with the Community</span><span class="fr">avec la Communauté</span></span></div></div>
+    <div class="btns" style="margin-top:34px"><a class="btn col" href="/patchroom/download/Patchroom-1.1.0-windows.zip" download><span class="en">Download free</span><span class="fr">Télécharger gratuitement</span></a><a class="btn" href="/patchroom/#trailer"><span class="en">Watch the trailer</span><span class="fr">Voir la bande-annonce</span></a></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+  <div class="wrap">
+    <div class="sh-row" style="align-items:flex-end"><div><p class="kicker"><span class="en">Community</span><span class="fr">Communauté</span></p><h2 class="h2" style="margin-top:8px;max-width:16ch"><span class="en">Made by players, shared with players</span><span class="fr">Fait par des joueurs, partagé avec eux</span></h2></div>
+      <div class="stats" style="margin-top:0"><div><b>3,000+</b><span><span class="en">players</span><span class="fr">joueurs</span></span></div><div><b>13</b><span><span class="en">community engines</span><span class="fr">moteurs de la communauté</span></span></div><div><b>1,144</b><span><span class="en">of their sounds</span><span class="fr">de leurs sons</span></span></div></div></div>
+    <div class="trio">
+      <a class="box c-b" href="/hub/"><h3><span class="en">Kraken hub</span><span class="fr">Hub Kraken</span></h3><p><span class="en">Songs and presets from other players, one click to open them in Kraken.</span><span class="fr">Des chansons et presets d’autres joueurs, un clic pour les ouvrir dans Kraken.</span></p><span class="go"><span class="en">Visit the hub →</span><span class="fr">Visiter le hub →</span></span></a>
+      <a class="box c-y" href="/community/"><h3><span class="en">Patchroom Community</span><span class="fr">Communauté Patchroom</span></h3><p><span class="en">Racks, songs and modules, published from inside the game.</span><span class="fr">Des racks, chansons et modules, publiés depuis le jeu.</span></p><span class="go"><span class="en">Learn more →</span><span class="fr">En savoir plus →</span></span></a>
+      <a class="box c-o" href="/community/#engines"><h3><span class="en">Community engines</span><span class="fr">Moteurs de la communauté</span></h3><p><span class="en">13 FM-1 firmwares by other makers, playable in Kraken.</span><span class="fr">13 firmwares FM-1 d’autres créateurs, jouables dans Kraken.</span></p><span class="go"><span class="en">Meet the makers →</span><span class="fr">Voir les créateurs →</span></span></a>
     </div>
   </div>
 </section>
 
-<section class="stage on-stage" id="software">
+<section class="sec">
   <div class="wrap">
-    <div class="sh">
-      <h2><span class="en">Two studios to finish the track.</span><span class="fr">Deux studios pour finir le morceau.</span></h2>
-      <p><span class="en">Free, with no account and no subscription. Kraken plays the very engines of SLOOP and Clipper, so a sound made on the keyboard sounds the same in the song.</span><span class="fr">Gratuits, sans compte ni abonnement. Kraken joue les vrais moteurs de SLOOP et Clipper : un son fait sur le clavier sonne pareil dans la chanson.</span></p>
-    </div>
-    <div class="sw">
-      <div>
-        <div class="tagl"><img src="/assets/v4/leviathan-icon.svg" alt="" width="40" height="40"><span class="st alpha"><span class="en">Alpha</span><span class="fr">Alpha</span></span><span class="ver" style="color:var(--on-2)">0.17, Windows 10 <span class="en">and</span><span class="fr">et</span> 11</span></div>
-        <h3>LEVIATHAN</h3>
-        <p class="lead"><span class="en">A complete music studio for Windows: DAW, groovebox, synths, drum machines, sampler and effects in one program.</span><span class="fr">Un studio de musique complet pour Windows : DAW, groovebox, synthés, boîtes à rythmes, sampler et effets dans un seul programme.</span></p>
-        <ul style="--c:#33C7FF">
-          <li><span class="en"><b>Surge XT built in</b>, SFZ instruments, a sampler and four analog drum machines as circuit models</span><span class="fr"><b>Surge XT intégré</b>, instruments SFZ, un sampler et quatre boîtes à rythmes analogiques en modèles de circuits</span></li>
-          <li><span class="en"><b>VST3 and CLAP</b> plugins, sends, groups, VCAs and loudness meters</span><span class="fr">Plugins <b>VST3 et CLAP</b>, envois, groupes, VCA et mesures de loudness</span></li>
-          <li><span class="en"><b>Stem separation and pitch correction</b>, on your own computer</span><span class="fr"><b>Séparation de stems et correction de hauteur</b>, sur ton propre ordinateur</span></li>
-        </ul>
-        <div class="btns"><a class="btn pri" href="https://github.com/isod89/LEVIATHAN/releases" target="_blank" rel="noopener"><span class="en">Download for Windows</span><span class="fr">Télécharger pour Windows</span></a><a class="btn" href="/leviathan/"><span class="en">More about LEVIATHAN</span><span class="fr">En savoir plus</span></a></div>
-      </div>
-      <div class="sw-media"><img class="shot" src="/assets/v4/leviathan-arrange.webp" alt="LEVIATHAN: a song in the arrangement, the sound browser and the piano roll" width="1920" height="1200" loading="lazy"></div>
-    </div>
-    <div class="sw flip">
-      <div>
-        <div class="tagl"><img src="/assets/kraken-logo-v2.svg" alt="" width="40" height="40" style="width:auto;height:30px;border-radius:0"><span class="st rel"><span class="en">Released</span><span class="fr">Disponible</span></span><span class="ver" style="color:var(--on-2)"><span class="en">Browser, Android</span><span class="fr">Navigateur, Android</span></span></div>
-        <h3>Kraken</h3>
-        <p class="lead"><span class="en">A full DAW that opens in a browser tab, on a computer, a tablet or a phone. Start from one of 23 styles, or let SIREN's brain write a whole song.</span><span class="fr">Un DAW complet qui s'ouvre dans un onglet, sur ordinateur, tablette ou téléphone. Pars d'un des 23 styles, ou laisse le cerveau de SIREN écrire une chanson entière.</span></p>
-        <ul style="--c:var(--y)">
-          <li><span class="en"><b>23 SLOOP and Clipper engines</b>, 426 sounds, plus 13 community engines</span><span class="fr"><b>23 moteurs SLOOP et Clipper</b>, 426 sons, plus 13 moteurs de la communauté</span></li>
-          <li><span class="en"><b>GROOVE</b>: 16 pads and a step sequencer with conditions and parameter locks</span><span class="fr"><b>GROOVE</b> : 16 pads et un séquenceur pas à pas avec conditions et verrous de paramètres</span></li>
-          <li><span class="en"><b>LAB</b> to build your own instruments, and a <b>hub</b> to share songs and presets</span><span class="fr">Le <b>LAB</b> pour construire tes instruments, et un <b>hub</b> pour partager chansons et presets</span></li>
-        </ul>
-        <div class="btns"><a class="btn pri" href="/kraken/"><span class="en">Open Kraken</span><span class="fr">Ouvrir Kraken</span></a><a class="btn" href="/hub/"><span class="en">Visit the hub</span><span class="fr">Visiter le hub</span></a></div>
-      </div>
-      <div class="sw-media"><img class="shot" src="/assets/v4/kraken-arrange.webp" alt="Kraken in the browser: a song in the arrangement and the piano roll" width="1920" height="1200" loading="lazy"><img class="phone" src="/assets/v4/kraken-groove-phone.webp" alt="Kraken's GROOVE pads on a phone" width="540" height="1101" loading="lazy"></div>
+    <div class="sh-row"><h2 class="h2"><span class="en">Latest updates</span><span class="fr">Dernières nouveautés</span></h2></div>
+    <div class="trio upd">
+      <a class="c-g" href="/patchroom/#plugin"><img src="/assets/v4/patchroom-plugin.webp" alt="" loading="lazy"><p class="kicker">Plugins · 1.0.2</p><h3><span class="en">Patchroom comes to your DAW</span><span class="fr">Patchroom arrive dans ton DAW</span></h3><p><span class="en">VST3 and CLAP, nine demo instruments, in time with your DAW.</span><span class="fr">VST3 et CLAP, neuf instruments de démo, au tempo de ton DAW.</span></p></a>
+      <a class="c-y" href="/patchroom/"><img src="/assets/v4/patchroom-patch.webp" alt="" loading="lazy"><p class="kicker"><span class="en">Games</span><span class="fr">Jeux</span> · 1.1.0</p><h3><span class="en">The Patchroom Community is open</span><span class="fr">La Communauté Patchroom est ouverte</span></h3><p><span class="en">Share songs, racks and modules from inside the game.</span><span class="fr">Partage chansons, racks et modules depuis le jeu.</span></p></a>
+      <a class="c-b" href="/leviathan/"><img src="/assets/v4/leviathan-arrange.webp" alt="" loading="lazy"><p class="kicker"><span class="en">Software</span><span class="fr">Logiciels</span> · 0.17</p><h3>LEVIATHAN alpha 0.17</h3><p><span class="en">The free studio for Windows keeps growing.</span><span class="fr">Le studio gratuit pour Windows continue de grandir.</span></p></a>
     </div>
   </div>
 </section>
 
-<section class="sec" id="install">
+<section class="sec tint">
   <div class="wrap">
-    <div class="sh">
-      <h2><span class="en">Installing takes a cable and a browser.</span><span class="fr">Pour installer : un câble et un navigateur.</span></h2>
-      <p><span class="en">Every firmware page has an installer that runs in Chrome or Edge. No program to download, no account.</span><span class="fr">Chaque page de firmware a un installateur qui tourne dans Chrome ou Edge. Aucun programme à télécharger, aucun compte.</span></p>
-    </div>
-    <ol class="steps">
-      <li><h3><span class="en">Plug it in</span><span class="fr">Branche-le</span></h3><p><span class="en">Connect the keyboard or pedal to your computer with a USB cable.</span><span class="fr">Relie le clavier ou la pédale à ton ordinateur avec un câble USB.</span></p></li>
-      <li><h3><span class="en">Open the installer</span><span class="fr">Ouvre l'installateur</span></h3><p><span class="en">Pick the firmware above and press Install. The page backs up what's on the device first.</span><span class="fr">Choisis le firmware plus haut et appuie sur Installer. La page sauvegarde d'abord ce qu'il y a sur l'appareil.</span></p></li>
-      <li><h3><span class="en">Unplug and play</span><span class="fr">Débranche et joue</span></h3><p><span class="en">The device restarts as the new instrument. No computer needed to play.</span><span class="fr">L'appareil redémarre en nouvel instrument. Plus besoin d'ordinateur pour jouer.</span></p></li>
-    </ol>
-    <p class="safe"><span class="en">These firmwares are unofficial: they are not made or supported by M-VAVE or Donner, and you install them at your own risk. Each installer also puts the official firmware back.</span><span class="fr">Ces firmwares sont non officiels : ni faits ni pris en charge par M-VAVE ou Donner, et tu les installes à tes risques. Chaque installateur sait aussi remettre le firmware officiel.</span></p>
-  </div>
-</section>
-
-<section class="sec" id="community">
-  <div class="wrap">
-    <div class="sh">
-      <h2><span class="en">Thank you to the firmware makers.</span><span class="fr">Merci aux créateurs de firmwares.</span></h2>
-      <p><span class="en">Kraken also plays the engines of 13 community firmwares for the FM-1, built from their open source: 1,144 sounds SLOOP and Clipper don't have. Each one belongs to its author; go see their work and give it a star.</span><span class="fr">Kraken joue aussi les moteurs de 13 firmwares de la communauté FM-1, compilés depuis leur code source : 1 144 sons que SLOOP et Clipper n'ont pas. Chacun appartient à son auteur ; va voir leur travail et donne-lui une étoile.</span></p>
-    </div>
-    <ul class="eng">
-        <li><h3><a href="https://github.com/juanjiant-bit/JIANT" target="_blank" rel="noopener">JIANT FM</a><small>48 <span class="en">sounds</span><span class="fr">sons</span></small></h3>
-          <p class="by"><span class="en">by</span><span class="fr">par</span> juanjiant-bit</p><p><span class="en">Morphing drum kits, animal calls, a singing voice, bytebeat.</span><span class="fr">Batteries qui se transforment, cris d’animaux, une voix qui chante, bytebeat.</span></p></li>
-        <li><h3><a href="https://github.com/charlesvestal/fm1-x0x" target="_blank" rel="noopener">X0X</a><small>20 <span class="en">sounds</span><span class="fr">sons</span></small></h3>
-          <p class="by"><span class="en">by</span><span class="fr">par</span> charlesvestal</p><p><span class="en">Synthesized TB-303 bass line, TR-909 and TR-808 drums.</span><span class="fr">Basse TB-303, batteries TR-909 et TR-808 synthétisées.</span></p></li>
-        <li><h3><a href="https://github.com/keremimo/melodee" target="_blank" rel="noopener">Melodee</a><small>308 <span class="en">sounds</span><span class="fr">sons</span></small></h3>
-          <p class="by"><span class="en">by</span><span class="fr">par</span> keremimo</p><p><span class="en">Casio CZ-1, Prophet-5 and C64 SID, with their factory sounds.</span><span class="fr">Casio CZ-1, Prophet-5 et SID du C64, avec leurs sons d’usine.</span></p></li>
-        <li><h3><a href="https://github.com/zvenson/obervave" target="_blank" rel="noopener">OberVave</a><small>70 <span class="en">sounds</span><span class="fr">sons</span></small></h3>
-          <p class="by"><span class="en">by</span><span class="fr">par</span> zvenson</p><p><span class="en">An 8-voice analog poly after the American classics of 1979–84.</span><span class="fr">Un poly analogique 8 voix inspiré des classiques américains 1979–84.</span></p></li>
-        <li><h3><a href="https://github.com/kidbee85-beep/mutable-dreams" target="_blank" rel="noopener">Mutable Dreams</a><small>309 <span class="en">sounds</span><span class="fr">sons</span></small></h3>
-          <p class="by"><span class="en">by</span><span class="fr">par</span> Kid Bunka</p><p><span class="en">Plaits, Rings and Elements models, choirs and textures.</span><span class="fr">Modèles Plaits, Rings et Elements, chœurs et textures.</span></p></li>
-        <li><h3><a href="https://github.com/leonardoMirabal/frodhes" target="_blank" rel="noopener">Frodhes</a><small>28 <span class="en">sounds</span><span class="fr">sons</span></small></h3>
-          <p class="by"><span class="en">by</span><span class="fr">par</span> Leonardo Mirabal</p><p><span class="en">Physically modelled Rhodes, vibraphone and marimba.</span><span class="fr">Rhodes, vibraphone et marimba en modélisation physique.</span></p></li>
-        <li><h3><a href="https://github.com/jadamsowers/fm1-fimba" target="_blank" rel="noopener">FiMba-1</a><small>21 <span class="en">sounds</span><span class="fr">sons</span></small></h3>
-          <p class="by"><span class="en">by</span><span class="fr">par</span> jadamsowers</p><p><span class="en">A physically modelled kalimba.</span><span class="fr">Un kalimba en modélisation physique.</span></p></li>
-        <li><h3><a href="https://github.com/putchdev/opn-1" target="_blank" rel="noopener">OPN-1</a><small>30 <span class="en">sounds</span><span class="fr">sons</span></small></h3>
-          <p class="by"><span class="en">by</span><span class="fr">par</span> putchdev</p><p><span class="en">The Sega Mega Drive’s YM2612 FM and PSG chips.</span><span class="fr">Les puces FM YM2612 et PSG de la Sega Mega Drive.</span></p></li>
-        <li><h3><a href="https://github.com/pbarilla/chipbox" target="_blank" rel="noopener">Chipbox</a><small>48 <span class="en">sounds</span><span class="fr">sons</span></small></h3>
-          <p class="by"><span class="en">by</span><span class="fr">par</span> Pasquale Barilla</p><p><span class="en">NES, Game Boy and Master System sound chips.</span><span class="fr">Les puces sonores NES, Game Boy et Master System.</span></p></li>
-        <li><h3><a href="https://github.com/konsumer/fomajam" target="_blank" rel="noopener">FOMAJAM</a><small>24 <span class="en">sounds</span><span class="fr">sons</span></small></h3>
-          <p class="by"><span class="en">by</span><span class="fr">par</span> konsumer</p><p><span class="en">Modelled 808, 909, Simmons SDS-V and CR-78 drum machines.</span><span class="fr">Boîtes à rythmes 808, 909, Simmons SDS-V et CR-78 modélisées.</span></p></li>
-        <li><h3><a href="https://github.com/nzimas/tonitor" target="_blank" rel="noopener">Tonitor</a><small>100 <span class="en">sounds</span><span class="fr">sons</span></small></h3>
-          <p class="by"><span class="en">by</span><span class="fr">par</span> Nuno Zimas</p><p><span class="en">Generative ambient engines: a LYRA-8-like organism, a hand-played synth, noise, West Coast, swarms.</span><span class="fr">Moteurs ambient génératifs : un organisme façon LYRA-8, un synthé joué à la main, bruit, West Coast, essaims.</span></p></li>
-        <li><h3><a href="https://github.com/nzimas/bigorna" target="_blank" rel="noopener">Bigorna</a><small>93 <span class="en">sounds</span><span class="fr">sons</span></small></h3>
-          <p class="by"><span class="en">by</span><span class="fr">par</span> Nuno Zimas</p><p><span class="en">Industrial FM drums and Digitone-style FM, wavetables and swarms.</span><span class="fr">Batteries FM industrielles, FM façon Digitone, tables d’ondes et essaims.</span></p></li>
-        <li><h3><a href="https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth" target="_blank" rel="noopener">GHOULBOX</a><small>45 <span class="en">sounds</span><span class="fr">sons</span></small></h3>
-          <p class="by"><span class="en">by</span><span class="fr">par</span> Jason Persinger</p><p><span class="en">Dungeon synth: a hurdy-gurdy, monk choirs, cathedral organs, lute, harps, crypt drums.</span><span class="fr">Dungeon synth : vielle à roue, chœurs de moines, orgues de cathédrale, luth, harpes, batterie de crypte.</span></p></li>
-    </ul>
-    <p class="thanks"><span class="en">SLOOP, Clipper and their Pro versions are built on</span><span class="fr">SLOOP, Clipper et leurs versions Pro sont bâtis sur</span> <a href="https://github.com/hugelton/Felucca" target="_blank" rel="noopener">Felucca</a> <span class="en">by Leo Kuroshita / Hügelton Instruments, and the SMK-37 versions on</span><span class="fr">de Leo Kuroshita / Hügelton Instruments, et les versions SMK-37 sur</span> <a href="https://github.com/genkigenki/fm1-to-smk37" target="_blank" rel="noopener">fm1-to-smk37</a> <span class="en">by genkigenki.</span><span class="fr">de genkigenki.</span></p>
-  </div>
-</section>
-
-<section class="sec" id="about">
-  <div class="wrap">
-    <div class="about">
-      <div class="txt">
-        <h2><span class="en">Understand it deeply, then make it do something new.</span><span class="fr">Comprendre à fond, puis lui faire faire quelque chose de neuf.</span></h2>
-        <p><span class="en">I'm Sam. Electronics and mechanics have fascinated me since I was young, and I don't like to stay on a comfortable subject: the fastest way I know to learn something is to build it.</span><span class="fr">Je suis Sam. L'électronique et la mécanique me fascinent depuis tout petit, et je n'aime pas rester sur un sujet confortable : la façon la plus rapide que je connaisse d'apprendre quelque chose, c'est de le construire.</span></p>
-        <p><span class="en">Over the years that has meant websites and Android apps, 3D modelling and printing, music and video games, enterprise software, industrial automation, electric guitars made by hand, an operating system for retro handhelds and ESP32 boards. Lately, it means firmware that gives cheap hardware a second life as a real instrument, and the studios to go with it.</span><span class="fr">Au fil des ans, ça a donné des sites web et des apps Android, de la modélisation et de l'impression 3D, de la musique et des jeux vidéo, des logiciels d'entreprise, de l'automatisation industrielle, des guitares électriques faites main, un système d'exploitation pour consoles rétro et des cartes ESP32. Dernièrement, ce sont des firmwares qui donnent une seconde vie de vrai instrument à du matériel abordable, et les studios qui vont avec.</span></p>
-        <p><span class="en">Everything here is free and open source. If it's useful to you, a star on GitHub, a bug report or a coffee on Ko-fi keeps it going.</span><span class="fr">Tout ici est libre et gratuit. Si ça t'est utile, une étoile sur GitHub, un rapport de bug ou un café sur Ko-fi aident à continuer.</span></p>
-      </div>
-      <ul class="work">
-        <li><span class="yrs"><span class="en">15 years in service</span><span class="fr">15 ans en service</span></span><h3><span class="en">Ground operations for autonomous aviation</span><span class="fr">Opérations au sol pour l'aviation autonome</span></h3><p><span class="en">A fuelling and ground-service management system built to run unattended, and it has, with no maintenance.</span><span class="fr">Un système de gestion du ravitaillement et du service au sol conçu pour tourner sans surveillance, et c'est le cas, sans entretien.</span></p></li>
-        <li><h3><span class="en">Manual machinery made automatic</span><span class="fr">Des machines manuelles rendues automatiques</span></h3><p><span class="en">Industrial conversions for operator safety and real savings in labour and time.</span><span class="fr">Des conversions industrielles pour la sécurité des opérateurs et de vrais gains de main-d'œuvre et de temps.</span></p></li>
-        <li><h3><span class="en">An operating system for retro handhelds</span><span class="fr">Un système d'exploitation pour consoles rétro</span></h3><p><span class="en">Low-level, resource-constrained work that fed straight into the FM-1 firmware.</span><span class="fr">Du travail bas niveau et contraint qui a nourri directement les firmwares du FM-1.</span></p></li>
-        <li><h3><span class="en">Electric guitars, by hand</span><span class="fr">Des guitares électriques, faites main</span></h3><p><span class="en">Electronics, woodwork and setup, end to end.</span><span class="fr">Électronique, lutherie et réglages, de bout en bout.</span></p></li>
-      </ul>
-    </div>
-
-    <div class="contact" id="contact">
-      <div>
-        <h2><span class="en">Have a hard problem?</span><span class="fr">Un problème difficile ?</span></h2>
-        <p><span class="en">Firmware, embedded, audio, automation, or something nobody has built yet: write to me.</span><span class="fr">Firmware, embarqué, audio, automatisation, ou quelque chose que personne n'a encore construit : écris-moi.</span></p>
-      </div>
-      <div>
-        <a class="mail" href="mailto:sodwavecontact@gmail.com">sodwavecontact@gmail.com</a>
-        <div class="btns on-stage"><a class="btn sm" href="https://github.com/isod89" target="_blank" rel="noopener">GitHub</a><a class="btn sm" href="https://www.youtube.com/@isod89" target="_blank" rel="noopener">YouTube</a><a class="btn sm" href="https://ko-fi.com/sodwave" target="_blank" rel="noopener">Ko-fi</a></div>
-      </div>
+    <div class="help">
+      <a href="/support/#downloads"><b><span class="en">Downloads</span><span class="fr">Téléchargements</span></b><span class="hs"><span class="en">Every installer and zip, with checksums.</span><span class="fr">Chaque installateur et zip, avec leurs empreintes.</span></span></a>
+      <a href="/support/#guides"><b><span class="en">Install guides</span><span class="fr">Guides d’installation</span></b><span class="hs"><span class="en">Firmware, studios and plugins, step by step.</span><span class="fr">Firmwares, studios et plugins, pas à pas.</span></span></a>
+      <a href="/support/#faq"><b>FAQ</b><span class="hs"><span class="en">Official or not, going back, accounts, Windows warnings.</span><span class="fr">Officiel ou non, revenir en arrière, comptes, alertes Windows.</span></span></a>
+      <a href="/company/#contact"><b><span class="en">Work with us</span><span class="fr">Travailler avec nous</span></b><span class="hs"><span class="en">Firmware, embedded, audio, automation.</span><span class="fr">Firmware, embarqué, audio, automatisation.</span></span></a>
     </div>
   </div>
 </section>
 </main>
 <footer class="ft">
   <div class="wrap">
+    <div class="ft-top">
+      <a class="brand" href="/" aria-label="Sodwave, home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5l15.2 8.75v17.5L20 37.5 4.8 28.75v-17.5z" fill="#FF5A1F"/><path d="M8 20c2.67-7 5.33-7 8 0s5.33 7 8 0 5.33-7 8 0" fill="none" stroke="#050608" stroke-width="3.4" stroke-linecap="round"/></svg><b>SODWAVE</b></a>
+      <p><span class="en">Free instruments, firmware, studios and games, made by Sam.</span><span class="fr">Des instruments, firmwares, studios et jeux gratuits, faits par Sam.</span></p>
+      <div class="ft-soc"><a href="https://github.com/isod89" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@isod89" target="_blank" rel="noopener">YouTube</a><a href="https://ko-fi.com/sodwave" target="_blank" rel="noopener">Ko-fi</a></div>
+    </div>
     <div class="ft-grid">
-      <div>
-        <a class="brand" href="/" aria-label="Sodwave, home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x=".5" y=".5" width="39" height="39" rx="11" fill="#16181B" stroke="#3A3F47"/><g fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M8 12.5c3.5-4 7 4 12 0s8.5 4 12 0" stroke="#FF621A"/><path d="M8 17.5c3.5-4 7 4 12 0s8.5 4 12 0" stroke="#FFC618"/><path d="M8 22.5c3.5-4 7 4 12 0s8.5 4 12 0" stroke="#1ECC70"/><path d="M8 27.5c3.5-4 7 4 12 0s8.5 4 12 0" stroke="#2E82FF"/></g></svg><b>Sodwave</b></a>
-        <p><span class="en">Free and open-source instruments, firmware and studios, made by Sam. Everything is GPL-3.0.</span><span class="fr">Des instruments, firmwares et studios libres et gratuits, faits par Sam. Tout est sous GPL-3.0.</span></p>
-      </div>
-      <div><h4>Firmware</h4><a href="/sloop/">SLOOP</a><a href="/clipper/">Clipper</a><a href="/siren/">SIREN</a><a href="/critical/">CRITICAL</a><a href="/sloop-pro/">SLOOP Pro</a><a href="/clipper-pro/">Clipper Pro</a><a href="/openpocket/">OpenPocket</a></div>
-      <div><h4><span class="en">Software</span><span class="fr">Logiciels</span></h4><a href="/kraken/">Kraken</a><a href="/hub/"><span class="en">Kraken hub</span><span class="fr">Le hub Kraken</span></a><a href="/lab/">Kraken LAB</a><a href="/leviathan/">LEVIATHAN</a></div>
-      <div><h4><span class="en">Elsewhere</span><span class="fr">Ailleurs</span></h4><a href="https://github.com/isod89" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@isod89" target="_blank" rel="noopener">YouTube</a><a href="https://ko-fi.com/sodwave" target="_blank" rel="noopener">Ko-fi</a><a href="mailto:sodwavecontact@gmail.com"><span class="en">Email</span><span class="fr">Courriel</span></a></div>
+      <div><h4><span class="en">Instruments</span><span class="fr">Instruments</span></h4><a href="/sloop/">SLOOP</a><a href="/clipper/">Clipper</a><a href="/siren/">SIREN</a><a href="/critical/">CRITICAL</a><a href="/sloop-pro/">SLOOP Pro</a><a href="/clipper-pro/">Clipper Pro</a><a href="/openpocket/">OpenPocket</a></div>
+      <div><h4><span class="en">Software & plugins</span><span class="fr">Logiciels & plugins</span></h4><a href="/software/#kraken">Kraken</a><a href="/lab/">Kraken LAB</a><a href="/leviathan/">LEVIATHAN</a><a href="/patchroom/#plugin"><span class="en">Patchroom plugin</span><span class="fr">Plugin Patchroom</span></a></div>
+      <div><h4><span class="en">Games & community</span><span class="fr">Jeux & communauté</span></h4><a href="/patchroom/">Patchroom</a><a href="/hub/"><span class="en">Kraken hub</span><span class="fr">Hub Kraken</span></a><a href="/community/"><span class="en">Patchroom Community</span><span class="fr">Communauté Patchroom</span></a><a href="/community/#engines"><span class="en">Community engines</span><span class="fr">Moteurs de la communauté</span></a></div>
+      <div><h4>Support</h4><a href="/support/#downloads"><span class="en">Downloads</span><span class="fr">Téléchargements</span></a><a href="/support/#guides"><span class="en">Install guides</span><span class="fr">Guides d’installation</span></a><a href="/support/#faq">FAQ</a><a href="mailto:sodwavecontact@gmail.com?subject=Bug"><span class="en">Report a bug</span><span class="fr">Signaler un bug</span></a></div>
+      <div><h4><span class="en">Company</span><span class="fr">À propos</span></h4><a href="/company/"><span class="en">About Sodwave</span><span class="fr">Qui est Sodwave</span></a><a href="/company/#contact"><span class="en">Work with us</span><span class="fr">Travailler avec nous</span></a><a href="mailto:sodwavecontact@gmail.com">Contact</a><a href="https://github.com/isod89" target="_blank" rel="noopener">GitHub</a></div>
     </div>
-    <div class="ft-bot">
-      <span>© <span id="yr">2026</span> Sodwave</span>
-      <span><span class="en">SLOOP, Clipper and SIREN are built on</span><span class="fr">SLOOP, Clipper et SIREN sont bâtis sur</span> <a href="https://github.com/hugelton/Felucca" target="_blank" rel="noopener">Felucca</a> <span class="en">by Leo Kuroshita / Hügelton Instruments. Not affiliated with M-VAVE or Donner.</span><span class="fr">de Leo Kuroshita / Hügelton Instruments. Sans lien avec M-VAVE ni Donner.</span></span>
-    </div>
+    <div class="ft-bot"><span>© <span id="yr">2026</span> Sodwave</span><span><span class="en">Not affiliated with M-VAVE or Donner. Patchroom is free but not open source; the other Sodwave projects are GPL-3.0.</span><span class="fr">Non affilié à M-VAVE ni à Donner. Patchroom est gratuit mais pas open source ; les autres projets Sodwave sont sous GPL-3.0.</span></span></div>
   </div>
 </footer>
-<script src="/assets/site-v4.js?v=20261114"></script>
+<script src="/assets/site-v5.js?v=20261130"></script>
 </body>
 </html>
