@@ -3,6 +3,7 @@ const NOTES = ['Do', 'Do♯', 'Ré', 'Mi♭', 'Mi', 'Fa', 'Fa♯', 'Sol', 'La♭
 const ANG = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 const nName = m => { const k = ((m % 12) + 12) % 12, fl = typeof P != 'undefined' && P.it && P.it.flat; return fl ? NOTES[k] : k == 3 ? 'Ré♯' : k == 8 ? 'Sol♯' : NOTES[k]; };
 const STRN = ['', '1re (mi aigu)', '2e (si)', '3e (sol)', '4e (ré)', '5e (la)', '6e (mi grave)'];
+const strN = s => typeof BS == 'undefined' || !BS() ? STRN[s] : ['', '1re (sol)', '2e (ré)', '3e (la)', '4e (mi grave)', '5e (si grave)'][NS == 6 ? 0 : s] || ['', '1re (do aigu)', '2e (sol)', '3e (ré)', '4e (la)', '5e (mi grave)', '6e (si grave)'][s];
 const FIN = ['', 'Index', 'Majeur', 'Annulaire', 'Auriculaire'];
 
 /* ---------- accords ---------- */

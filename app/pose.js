@@ -6,20 +6,20 @@ const PALM = [[V3(-2.9, -.5, 8), 1.05], [V3(-1.9, -.8, 5.4), 1.2], [V3(1, -.7, 7
 const poseCache = new Map();
 // shape : {doigt: {s, f, s2?}} ; pos : case de l'index ; ry : corde de référence quand rien n'est appuyé
 function lhPose(shape, pos, refS = 3) {
-  const key = JSON.stringify([shape, pos, refS]); let hit = poseCache.get(key); if (hit) return hit;
+  const key = JSON.stringify([shape, pos, refS, SCALE, NS]); let hit = poseCache.get(key); if (hit) return hit;
   const T = [], W = [], B = [], used = [1, 2, 3, 4].filter(g => shape[g]);
   let ys = 0; used.forEach(g => ys += strY(shape[g].s, 10)); const yr = used.length ? ys / used.length : strY(refS, 10);
   // doigts serrés dans la même case : on les répartit
-  const by = {}; used.forEach(g => { if (shape[g].s2 == null) (by[shape[g].f] = by[shape[g].f] || []).push(g); });
+  const ext = SCALE > 80 && pos < 5 ? [0, 0, 1, 1.55, 2] : [0, 0, 1, 2, 3]; const by = {}; used.forEach(g => { if (shape[g].s2 == null) (by[shape[g].f] = by[shape[g].f] || []).push(g); });
   for (let g = 1; g <= 4; g++) {
     const a = shape[g], r = HAND.rad[g - 1][3];
     if (a && a.o) { T.push(V3(fretX(a.f), strY(a.s, fretX(a.f)), r + .4)); W.push(1); B.push(null); }
     else if (a) {
       const gap = fretX(a.f) - fretX(a.f - 1); let x = fretX(a.f) - Math.min(.95, gap * .33); const grp = by[a.f];
-      if (a.s2 != null) { const xx = x + .1; T.push(V3(xx, strY(a.s2, xx) - .2, r + .16)); B.push(a); }
-      else { if (grp && grp.length > 1) { const k = grp.indexOf(g), n = grp.length, near = grp.some(h => h != g && Math.abs(shape[h].s - a.s) < 2); if (near) x = fretX(a.f) - .55 - (n - 1 - k) * Math.min(.85, (gap - 1.1) / (n - 1)); } T.push(V3(x, strY(a.s, x), r + .1)); B.push(null); }
+      if (a.s2 != null) { const xx = x + .1; T.push(V3(xx, strY(a.s2, xx) - .2, r + PRZ + .06)); B.push(a); }
+      else { if (grp && grp.length > 1) { const k = grp.indexOf(g), n = grp.length, near = grp.some(h => h != g && Math.abs(shape[h].s - a.s) < 2); if (near) x = fretX(a.f) - .55 - (n - 1 - k) * Math.min(.85, (gap - 1.1) / (n - 1)); } T.push(V3(x, strY(a.s, x), r + PRZ)); B.push(null); }
       W.push(1);
-    } else { const c = Math.max(1, pos + g - 1); let x = fretX(c) - Math.min(1.1, (fretX(c) - fretX(c - 1)) * .4); if (used.length > 1) { const u = used.reduce((a, b) => Math.abs(b - g) < Math.abs(a - g) ? b : a); x = fretX(shape[u].f) - .9 + (g - u) * 2; } T.push(V3(x, clamp(yr + .35, -1.6, 2.1) , 1.75 + (g == 4 ? .25 : 0))); W.push(.22); B.push(null); }
+    } else { const c = Math.max(1, pos + ext[g]); let x = fretX(c) - Math.min(1.1, (fretX(c) - fretX(c - 1)) * .4); if (used.length > 1) { const u = used.reduce((a, b) => Math.abs(b - g) < Math.abs(a - g) ? b : a); x = fretX(shape[u].f) - .9 + (g - u) * 2; } T.push(V3(x, clamp(yr + .35, .2 - SA, SA + .3) , 1.75 + (g == 4 ? .25 : 0))); W.push(.22); B.push(null); }
   }
   const mx = (T[1].x + T[2].x) / 2, barre = B.find(b => b);
   const f = v => {

@@ -115,8 +115,9 @@ function songOf(id, part) {
     const isS = /solo|falseta|sébène/i.test(n), lv = isS ? 2 : 1; if (!/intro|entrée/i.test(n)) { const keep = GSTY[sty].slice(); GSTY._ = [keep[0], root, scO || keep[2], pr, keep[4], keep[5], keep[6]]; const L = genSolo2('_', sty, isS ? (sty == 'soul' || sty == 'reggae' || sty == 'pop' ? 2 : 3) : lv, sd % 9973 + (/bis|final|reprise/i.test(n) ? si - 1 : si) * 17, ch.length); L.ev.forEach(e => lead.push({ ...e, t: r4(e.t + t) })); }
     t += ch.length * 4;
   });
-  const base = { sections, len: t, sig: 4, bpm, sw: GSTY[sty][6] || 0, gv: st.gv, tone: st.tone, sty, title: title + (part == 's' ? ' : guitare solo' : ' : guitare rythmique'), by: st.n + ', morceau original' };
+  const base = { sections, len: t, sig: 4, bpm, sw: GSTY[sty][6] || 0, gv: st.gv, tone: st.tone, sty, title: title + (part == 's' ? ' : guitare solo' : part == 'b' ? ' : basse' : ' : guitare rythmique'), by: st.n + ', morceau original' };
   const midi = (E, f) => E.flatMap(e => e.n.filter(f || (() => 1)).map((n, i) => ({ t: e.t, d: Math.min(e.d, 2), m: STDT[n.s] + n.f, k: 'n', pm: e.dead })));
+  if (part == 'b') return { ...base, ...bassLine(bk, st.gv, { lvl: 3, seed: sd % 97 + 1, style: bHand(sty) }), extra: midi(ev.filter(e => !e.dead), n => n.s < 5).concat(midi(lead)).sort((a, b) => a.t - b.t), tip: 'Toute la partie de basse. Chaque quatrième mesure relance la suivante : repère ces petites phrases, elles structurent le morceau.' };
   if (part == 's') return { ...base, ev: lead, bk, extra: midi(ev.filter(e => !e.dead), n => n.s < 5), tip: 'Apprends section par section avec « Choisir un passage ». Le thème revient : une fois appris, la moitié du morceau est faite.' };
   return { ...base, ev, chords, style: /arp/.test(secs[0][2]) ? 'fingers' : 'pick', extra: midi(lead), tip: 'La structure complète d’un vrai morceau. Commence par une boucle sur chaque section, puis enchaîne tout sans t’arrêter.' };
 }

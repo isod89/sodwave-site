@@ -12,8 +12,8 @@ function initScene() {
   // tapis et jambe
   const rug = new THREE.Mesh(new THREE.CircleGeometry(120, 90), new THREE.MeshStandardMaterial({ roughness: 1, map: canvasTex(1024, 1024, (g, w) => { const c = ['#124653', '#164f5d', '#124653', '#1b5a69', '#134855', '#0f3d4a']; for (let i = 0; i < 6; i++) { g.fillStyle = c[i]; g.beginPath(); g.arc(w / 2, w / 2, w / 2 * (1 - i * .15), 0, 7); g.fill(); } }) })); rug.position.set(25, 62, -52); rug.lookAt(25, 62 - 80, -52 + 60); rug.receiveShadow = false; root.add(rug);
   const den = new THREE.MeshStandardMaterial({ color: '#2b4a68', roughness: .95 }), shoe = new THREE.MeshStandardMaterial({ color: '#f1efe9', roughness: .8 }), o = V3(0, .6, .8), gv = V3(0, .8, -.6);
-  const limb = (a, b, r1, r2) => { const d = b.clone().sub(a), l = d.length(), g = new THREE.CylinderGeometry(r2, r1, l, 28, 1), m = mesh(g, den); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); root.add(m); const k = mesh(new THREE.SphereGeometry(r2, 28, 20), den); k.position.copy(b); root.add(k); };
-  [[66, 61, 20]].forEach(([x0, x1, y]) => { const c = V3(x1, y + 5, -9), hip = c.clone().addScaledVector(o, -30), kn = c.clone().addScaledVector(o, 20); hip.x = x0; const ft = kn.clone().addScaledVector(gv, 42).addScaledVector(o, 3); limb(hip, kn, 8.8, 7); limb(kn, ft, 6.8, 5); const s = mesh(new THREE.SphereGeometry(5, 24, 16), shoe); s.scale.set(.95, 1, 2.5); s.position.copy(ft).addScaledVector(o, 6).addScaledVector(gv, 2); s.quaternion.setFromUnitVectors(V3(0, 0, 1), o); root.add(s); });
+  const leg = W.leg = new THREE.Group(); root.add(leg); const limb = (a, b, r1, r2) => { const d = b.clone().sub(a), l = d.length(), g = new THREE.CylinderGeometry(r2, r1, l, 28, 1), m = mesh(g, den); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); leg.add(m); const k = mesh(new THREE.SphereGeometry(r2, 28, 20), den); k.position.copy(b); leg.add(k); };
+  [[66, 61, 20]].forEach(([x0, x1, y]) => { const c = V3(x1, y + 5, -9), hip = c.clone().addScaledVector(o, -30), kn = c.clone().addScaledVector(o, 20); hip.x = x0; const ft = kn.clone().addScaledVector(gv, 42).addScaledVector(o, 3); limb(hip, kn, 8.8, 7); limb(kn, ft, 6.8, 5); const s = mesh(new THREE.SphereGeometry(5, 24, 16), shoe); s.scale.set(.95, 1, 2.5); s.position.copy(ft).addScaledVector(o, 6).addScaledVector(gv, 2); s.quaternion.setFromUnitVectors(V3(0, 0, 1), o); leg.add(s); });
   W.L = new Hand3D({ numbers: true }); W.H = new Hand3D({ numbers: false }); W.H.g.scale.x = -1; root.add(W.L.g, W.H.g);
   // médiator
   { const s = new THREE.Shape(); s.moveTo(0, -.05); s.bezierCurveTo(.35, .3, 1.35, 1.6, 1.15, 2.3); s.bezierCurveTo(.9, 2.75, -.9, 2.75, -1.15, 2.3); s.bezierCurveTo(-1.35, 1.6, -.35, .3, 0, -.05); const g = new THREE.ExtrudeGeometry(s, { depth: .06, bevelEnabled: true, bevelSize: .03, bevelThickness: .02, bevelSegments: 2 }); g.rotateX(Math.PI / 2); W.pick = mesh(g, new THREE.MeshPhysicalMaterial({ color: '#ffd23f', roughness: .25, clearcoat: .8 })); root.add(W.pick); }
@@ -30,7 +30,10 @@ function initScene() {
   el.addEventListener('dblclick', () => W.orb = { a: 0, b: 0, z: 1 });
 }
 function size() { const s = $('stage'), w = s.clientWidth, h = s.clientHeight; if (!w || !h) return; W.R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); W.R.setSize(w, h, false); W.cam.aspect = w / h; W.cam.updateProjectionMatrix(); }
-function setKind(k) { if (!W.G[k]) { W.G[k] = buildGuitar(k); W.root.add(W.G[k]); } for (const x in W.G) W.G[x].visible = x == k; W.kind = k; W.g = W.G[k]; }
+function setKind(k, n) { // n : nombre de cordes de la basse
+  const bs = k == 'bass', ns = bs ? clamp(n || 4, 4, 6) : 6, id = bs ? k + ns : k; setGeo(ns, bs); NF = bs ? 21 : k == 'aco' ? 20 : 22; if (!W.G[id]) { W.G[id] = bs ? buildBass(ns) : buildGuitar(k); W.root.add(W.G[id]); } for (const x in W.G) W.G[x].visible = x == id;
+  if ((W.kind == 'bass') != bs) { cur.init = 0; P.tx = P.py = P.tsy = P.rb = null; if (cs.p) W.snap = 1; } W.kind = k; W.g = W.G[id]; W.leg.position.x = bs ? 17 : 0; for (let s = 1; s <= NS; s++) W.g.strings[s].key = '';
+}
 function setLefty(v) { W.lefty = v; W.root.scale.x = v ? -1 : 1; W.pool.forEach(m => m.scale.x = v ? -1 : 1); }
 const texC = {}; function discTex(t, c, ring) { const k = t + c + (ring || ''); if (texC[k]) return texC[k]; return texC[k] = canvasTex(96, 96, g => { g.beginPath(); g.arc(48, 48, 44, 0, 7); g.fillStyle = c; g.fill(); if (ring) { g.lineWidth = 7; g.strokeStyle = ring; g.beginPath(); g.arc(48, 48, 42, 0, 7); g.stroke(); } g.fillStyle = c == '#ff5a3c' || c == '#10282f' ? '#fff' : '#10282f'; g.font = `800 ${t.length > 2 ? 36 : t.length > 1 ? 42 : 54}px Archivo,Arial,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 48, 52); }); }
 // liste : {s,f,t,c,o}
@@ -50,6 +53,12 @@ function rightHand(o) { // o : {mode, y, z, x, fl:[4], th}
   } else if (o.mode == 'tap') {
     const F = V3(.3, .9, -.35).normalize(), q = rhQ(0, F, V3(.1, .3, .95)), x = -o.x, y = o.y, p = V3(x - 1.5, y - 5.2, 4.6), L = V3(1, 0, 0).applyQuaternion(q);
     const tips = [V3(x + 2.0, y - .9, 2.4), V3(x, y, .72 + o.z), V3(x - 2.0, y - .6, 2.3), V3(x - 3.6, y - 1.4, 2.6)]; H.pose(p, q, tips, V3(x + 3.2, y - 4.6, 1.6), V3(.4, 0, 1).normalize(), V3(-.5, -.8, .35)); W.pick.visible = false;
+  } else if (o.mode == 'bass') { // pouce posé sur le micro, index et majeur en alternance
+    const x = -o.x, F = V3(.3, .84, -.46).normalize(), q = rhQ(0, F, V3(.12, .46, .88)), p = V3(x - .5, o.hy * .55 - 4.9, 5.3), c = o.tips;
+    H.pose(p, q, [V3(x + 1.0, c[0][0], c[0][1]), V3(x - 1.05, c[1][0], c[1][1]), V3(x - 3.0, o.hy * .5 + .1, 2.5), V3(x - 4.5, o.hy * .5 - .7, 3.1)], V3(x + 3.6, strY(NS, o.x) - 1.0, .5), V3(.35, -.35, .9).normalize(), V3(-.62, -.7, .36)); W.pick.visible = false;
+  } else if (o.mode == 'slap') { // le pouce rebondit au bout du manche, l'index accroche les cordes aiguës
+    const x = -o.x, a = o.lift, F = V3(-.12, .93, -.3).normalize(), q = rhQ(0, F, V3(.62 - a * .12, .28, .74)), p = V3(x - 4.2, o.hy * .4 - 1.6, 5.4 + a * .5);
+    H.pose(p, q, [V3(x - 2.4, o.iy, o.iz), V3(x - 4.6, 3.6 + SA * .4, 2.0), V3(x - 6.4, 3.4 + SA * .4, 2.3), V3(x - 8, 2.7 + SA * .4, 2.7)], V3(x + 1.6, o.ty, .72 + a * 1.7), V3(.1, -.75, .65).normalize(), V3(-.72, -.6, .3)); W.pick.visible = false;
   } else {
     const x = -(o.x - 1.5), F = V3(.42, .72, -.38).normalize(), q = rhQ(0, F, V3(.1, .42, .9)), p = V3(x - .6, -2.7, 5.2), f = o.fl;
     const yy = s => strY(s, 54), tips = [V3(x + 1.5, yy(3) - f[0] * .9, .68 + f[0] * .8), V3(x + .1, yy(2) - f[1] * .9, .68 + f[1] * .8), V3(x - 1.4, yy(1) - f[2] * .9, .66 + f[2] * .8), V3(x - 3.0, yy(1) - .3, 1.6)];
@@ -65,14 +74,15 @@ const VIEWS = { // position relative à la main, cible, focale
   face: ['Prof en face', h => [[h + 1, 9, 36], [h + 1, 3, 0], 38]],
   dessous: ['Pouce', h => [[h - 4, -17, -21], [h + 1, 1, -1.5], 40]]
 };
+const BVIEW = { yeux: h => [[h + 8, -22.5, 28], [h + 3, 2.6, 0], 36], gauche: h => [[h + 3, -21, 22.5], [h - 1.2, 2.3, .6], 37], deux: () => [[42, -50, 58], [40, 1, 0], 52], droite: () => [[64, -27, 30], [68.5, .5, 0], 42] };
 const cs = { p: null, l: V3(), f: 40, u: V3(0, .75, .65) };
 function camera(dt) {
-  const [p0, l0, f0] = VIEWS[W.view][1](W.hx), p = V3(...p0), l = V3(...l0), asp = W.cam.aspect, wide = W.view == 'deux' ? 1.75 : 1.5; let d = p.clone().sub(l).multiplyScalar(W.orb.z * Math.max(1, wide / asp));
+  const bz = W.kind == 'bass', [p0, l0, f0] = (bz && BVIEW[W.view] || VIEWS[W.view][1])(W.hx), p = V3(...p0), l = V3(...l0), asp = W.cam.aspect, wide = W.view == 'deux' ? 1.75 : 1.5; let d = p.clone().sub(l).multiplyScalar(W.orb.z * Math.max(1, wide / asp));
   const u = W.view == 'dessous' ? V3(0, 0, 1) : W.view == 'face' ? V3(0, -1, .2) : V3(0, .75, .65); if (W.view == 'face') d.y *= 1;
   const right = u.clone().cross(d).normalize(); d.applyAxisAngle(u.clone().normalize(), W.orb.a); right.applyAxisAngle(u.clone().normalize(), W.orb.a); d.applyAxisAngle(right, -W.orb.b);
-  p.copy(l).add(d); if (!cs.p) { cs.p = p.clone(); cs.l.copy(l); cs.f = f0; } const k = 1 - Math.exp(-dt * 6); cs.p.lerp(p, k); cs.l.lerp(l, k); cs.f += (f0 - cs.f) * k; cs.u.lerp(u, k).normalize();
+  p.copy(l).add(d); if (!cs.p || W.snap) { W.snap = 0; cs.p = p.clone(); cs.l.copy(l); cs.f = f0; } const k = 1 - Math.exp(-dt * 6); cs.p.lerp(p, k); cs.l.lerp(l, k); cs.f += (f0 - cs.f) * k; cs.u.lerp(u, k).normalize();
   const m = W.lefty ? -1 : 1, c = W.cam; c.position.set(cs.p.x * m, cs.p.y, cs.p.z); c.up.set(cs.u.x * m, cs.u.y, cs.u.z); c.lookAt(cs.l.x * m, cs.l.y, cs.l.z); if (Math.abs(c.fov - cs.f) > .01) { c.fov = cs.f; c.updateProjectionMatrix(); }
-  const kx = W.view == 'droite' ? 50 : W.view == 'deux' ? 30 : W.hx + 5; W.key.position.set(kx - 16, -40, 66); W.key.target.position.set(kx, 0, 0); W.key.target.updateMatrixWorld();
+  const kx = W.view == 'droite' ? (bz ? 66 : 50) : W.view == 'deux' ? (bz ? 42 : 30) : W.hx + 5; W.key.position.set(kx - 16, -40, 66); W.key.target.position.set(kx, 0, 0); W.key.target.updateMatrixWorld();
 }
 const ray = new THREE.Raycaster();
-function tapBoard(e) { const r = W.R.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), W.cam); const o = ray.ray.origin, d = ray.ray.direction, t = (.1 - o.z) / d.z; if (t < 0) return; const x = (o.x + d.x * t) * (W.lefty ? -1 : 1), y = o.y + d.y * t; if (x < -2.4 || x > SCALE || Math.abs(y) > halfW(Math.max(0, x)) + .3) return; let f = 0; while (f < 22 && fretX(f) < x) f++; if (x < 0) f = 0; if (x > fretX(W.kind == 'aco' ? 20 : 22)) f = 0; let s = 1, bd = 9; for (let i = 1; i <= 6; i++) { const q = Math.abs(strY(i, Math.max(0, x)) - y); if (q < bd) { bd = q; s = i; } } onTap(s, f); }
+function tapBoard(e) { const r = W.R.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), W.cam); const o = ray.ray.origin, d = ray.ray.direction, t = (.1 - o.z) / d.z; if (t < 0) return; const x = (o.x + d.x * t) * (W.lefty ? -1 : 1), y = o.y + d.y * t; if (x < -2.4 || x > SCALE || Math.abs(y) > halfW(Math.max(0, x)) + .3) return; let f = 0; while (f < NF && fretX(f) < x) f++; if (x < 0) f = 0; if (x > fretX(NF)) f = 0; let s = 1, bd = 9; for (let i = 1; i <= NS; i++) { const q = Math.abs(strY(i, Math.max(0, x)) - y); if (q < bd) { bd = q; s = i; } } onTap(s, f); }
