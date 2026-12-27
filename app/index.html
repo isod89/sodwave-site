@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frethand</title>
+<meta name="description" content="Frethand: learn guitar in 3D, through the player’s eyes. Apprends la guitare en 3D, à travers les yeux du joueur.">
+<link rel="icon" type="image/png" href="icon.png"><link rel="canonical" href="https://www.sodwave.com/frethand/">
+<style>@font-face{font-family:Archivo;src:url(fonts/archivo-latin-ext-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F}@font-face{font-family:Archivo;src:url(fonts/archivo-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}</style>
+<style>
+:root{color-scheme:light dark;--stage:#0f3d4a;--stage2:#0a2f3a;--bg:light-dark(#ffffff,#0c2a33);--soft:light-dark(#e6eff0,#143c48);--line:light-dark(#c9d9dc,#24515e);--ink:light-dark(#10282f,#eef6f6);--mute:light-dark(#48636b,#a5c0c6);--hot:#ff5a3c;--hotink:#2a0a03;--link:light-dark(#b52b10,#ff9179);--f1:#ffd23f;--f2:#ff6fa3;--f3:#4fc3ff;--f4:#a4e24a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--stage);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 440px;grid-template-areas:"top top" "stage panel" "deck panel"}
+#top{grid-area:top;background:var(--stage2);color:#fff;display:flex;align-items:center;gap:10px 16px;padding:8px 16px;flex-wrap:wrap}
+#top h1{font-size:20px;font-weight:800;font-stretch:115%;line-height:1.1;margin-right:auto}
+.seg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:10px;padding:3px}
+.seg button{min-height:38px;padding:0 14px;border-radius:8px;font-weight:600;font-size:15px;color:#d8e8ea}
+.seg button[aria-pressed=true]{background:#fff;color:#0a2f3a}
+#inst{min-height:40px;padding:0 14px;border-radius:9px;background:#fff;color:#0a2f3a;font-weight:700;font-size:15px}
+#block{font-weight:600;font-size:14px;background:var(--hot);color:var(--hotink);border-radius:8px;padding:8px 12px}
+</style>
+<div id="app">
+<header id="top"><h1><a href="../" style="color:inherit;text-decoration:none">‹ Frethand</a></h1><button id="block" hidden></button><button id="inst" hidden></button>
+<div class="seg" role="group" aria-label="Instrument"><button id="ielec" aria-pressed="true">Électrique</button><button id="iaco" aria-pressed="false">Acoustique</button></div>
+<div class="seg" id="lang" role="group" aria-label="Langue / Language" translate="no"><button data-lang="fr" lang="fr" aria-label="Français">FR</button><button data-lang="en" lang="en" aria-label="English">EN</button></div>
+</header>
+
+<style>
+#stage{grid-area:stage;position:relative;background:var(--stage);overflow:hidden;touch-action:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#now{position:absolute;left:16px;top:12px;color:#fff;max-width:min(64%,460px);pointer-events:none}
+#now h2{font-size:clamp(26px,4vw,44px);font-weight:800;font-stretch:112%;line-height:1.05}
+#now p{font-size:15px;line-height:1.4;color:#d5e7ea;margin-top:4px;text-shadow:0 1px 6px #0a2f3a}
+#fing{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#fing u{text-decoration:none}#fing span{font-size:13px;font-weight:600;border-radius:6px;padding:3px 8px;color:#10282f}
+#heard{position:absolute;right:14px;top:12px;background:#fff;color:#10282f;border-radius:12px;padding:8px 14px;text-align:center;font-size:13px;line-height:1.25}
+#heard b{display:block;font-size:26px;font-weight:800}
+#heard.ok{background:var(--f4)}
+#views{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#views button{min-height:40px;padding:0 10px;border-radius:9px;background:rgba(10,47,58,.82);color:#fff;font-size:14px;font-weight:600}
+#views button[aria-pressed=true]{background:#fff;color:#0a2f3a}
+#views .r{margin-left:auto}
+#set{position:absolute;right:12px;bottom:60px;width:min(290px,calc(100% - 24px));max-height:calc(100% - 72px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:14px;padding:14px 16px;display:grid;gap:10px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#set label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
+#set input[type=range]{width:130px}#set input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot)}
+input[type=range]{accent-color:var(--hot)}
+#skin{display:flex;gap:6px}#skin button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)}#skin button[aria-pressed=true]{outline:3px solid var(--hot);outline-offset:1px}
+#load{position:absolute;inset:0;display:grid;place-content:center;color:#fff;font-weight:600;font-size:18px;text-align:center;background:var(--stage)}
+</style>
+<section id="stage" aria-label="Guitare en 3D">
+<div id="load"><p id="loadt">On accorde la guitare…</p></div>
+<div id="now"><h2 id="nt"></h2><p id="ns"></p><div id="fing"></div></div>
+<div id="heard" hidden><b id="hn">–</b><span id="hs">Joue la note</span></div>
+<div id="set" hidden>
+<label>Mains transparentes <input type="range" id="op" min="15" max="100" value="100" aria-label="Opacité des mains"></label>
+<label>Noms des notes sur le manche <input type="checkbox" id="nn"></label>
+<label>Numéros des doigts <select id="rep" class="sel"><option value="ongles">Ongles peints</option><option value="pastilles">Pastilles</option><option value="aucun">Aucun</option></select></label>
+<label>Guitare de gaucher <input type="checkbox" id="lefty"></label>
+<label>Volume <input type="range" id="vol" min="0" max="100" value="90"></label>
+<div><p style="margin-bottom:6px">Teinte des mains</p><div id="skin"></div></div>
+</div>
+<div id="views"></div>
+</section>
+
+<style>
+#deck{grid-area:deck;background:var(--bg);border-top:1px solid var(--line)}
+#lane{display:block;width:100%;height:150px;cursor:pointer}
+#zone{display:flex;gap:10px;align-items:center;padding:8px 14px 4px 8px}#zone[hidden]{display:none}
+#map{flex:1;height:58px;display:block;touch-action:pan-y;cursor:pointer}
+#zc{flex:none;display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600}
+#zc label{display:flex;gap:6px;align-items:center}#zc input{width:58px;min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--bg);text-align:center;font-weight:700;font-size:16px}
+#zc button{min-height:40px;padding:0 12px;border-radius:9px;background:var(--hot);color:var(--hotink);font-weight:700}#zc button:disabled{background:var(--soft);color:var(--mute);cursor:default}
+#ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:8px 14px 12px}
+#ctl button,.btn{min-height:44px;padding:0 14px;border-radius:10px;background:var(--soft);font-weight:600;font-size:15px}
+#ctl #play,.btn.hot{background:var(--hot);color:var(--hotink)}
+#play{min-width:104px}
+#ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#tempo{display:flex;align-items:center;gap:8px;flex:1 1 210px}
+#tempo input{flex:1}#tempo output{font-weight:800;font-size:19px;min-width:76px}
+.sel{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;max-width:100%}
+</style>
+<section id="deck" aria-label="Lecture">
+<div id="zone" hidden><canvas id="map" role="img" aria-label="Carte du morceau : glisser pour choisir un passage, cliquer pour s’y déplacer"></canvas><div id="zc"><label>Mesures <input type="number" id="za" min="1" value="1" inputmode="numeric" aria-label="Première mesure du passage"></label><label>à <input type="number" id="zb" min="1" value="1" inputmode="numeric" aria-label="Dernière mesure du passage"></label><button id="zx" disabled>Tout</button></div></div>
+<canvas id="lane" aria-label="Tablature défilante, cliquer pour se déplacer"></canvas>
+<div id="ctl"><button id="play">Jouer</button><button id="prev" aria-label="Note précédente">◀ Note</button><button id="next" aria-label="Note suivante">Note ▶</button>
+<div id="tempo"><input type="range" id="bpm" min="30" max="200" value="80" aria-label="Tempo"><output id="bpmo">80 bpm</output></div>
+<button id="mic" aria-pressed="false">Écoute-moi</button>
+<select class="sel" id="loop" aria-label="Boucle"><option value="all">Boucle : tout</option><option value="1">Boucle : 1 mesure</option><option value="2">Boucle : 2 mesures</option><option value="4">Boucle : 4 mesures</option><option value="8">Boucle : 8 mesures</option><option value="off">Sans boucle</option></select>
+<select class="sel" id="beat" aria-label="Accompagnement rythmique"><option value="click">Métronome</option><option value="drum">Batterie</option><option value="band">Batterie et basse</option><option value="off">Guitare seule</option></select>
+<select class="sel" id="trainer" aria-label="Accélération"><option value="0">Tempo fixe</option><option value="3">+3 bpm par tour</option><option value="5">+5 bpm par tour</option></select>
+<button id="drv" aria-pressed="false">Saturation</button></div>
+</section>
+
+<style>
+#panel{grid-area:panel;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:4px 8px 0;border-bottom:1px solid var(--line);scrollbar-width:none;flex:none}
+#tabs button{flex:none;min-height:44px;padding:0 4px;font-weight:600;font-size:14.5px;color:var(--mute);flex:1 0 auto;border-bottom:3px solid transparent}
+#tabs button[aria-selected=true]{color:var(--ink);border-color:var(--hot)}
+#body{overflow-y:auto;padding:16px;flex:1;display:flex;flex-direction:column;gap:18px}
+#body h2{font-size:23px;font-weight:800;font-stretch:110%;line-height:1.1}
+#body h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.mu{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:42px;min-width:44px;padding:0 11px;border-radius:9px;background:var(--soft);font-weight:600;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.list{display:grid;gap:2px}
+.list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:10px 12px;border-radius:10px;min-height:48px;align-items:center}
+.list button:hover{background:var(--soft)}
+.list button.on{background:var(--soft);box-shadow:inset 0 0 0 2px var(--hot)}
+.list b{font-weight:650}.list small{font-size:14px;color:var(--mute);grid-column:1}
+.list i{font-style:normal;font-size:14px;font-weight:700;color:var(--mute);grid-row:1/3;grid-column:2;text-align:right}
+.list i.ok{color:var(--ink);background:var(--f4);color:#10282f;border-radius:6px;padding:3px 8px}
+.lev{border-top:1px solid var(--line);padding-top:12px}
+.lev summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;list-style:none;min-height:44px}
+.lev summary::-webkit-details-marker{display:none}
+.lev summary b{font-size:17px}.lev summary small{font-size:14px;color:var(--mute);grid-column:1}.lev summary span{font-weight:700;font-size:15px;grid-row:1/3;grid-column:2;align-self:center}
+.bar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin:6px 0 8px}.bar i{display:block;height:100%;background:var(--hot)}
+.card{background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:10px}
+.dia{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.dia button{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;font-size:13px;color:var(--mute)}
+.dia button.on{box-shadow:inset 0 0 0 2px var(--hot)}.dia b{color:var(--ink);font-size:16px;display:block}.dia svg{width:100%;max-width:110px;display:block;margin:auto}
+#needle{height:64px;position:relative;background:var(--bg);border-radius:10px;overflow:hidden}
+#needle i{position:absolute;top:8px;bottom:8px;width:4px;background:var(--hot);left:50%;border-radius:2px}
+#needle::before{content:"";position:absolute;left:calc(50% - 16px);width:32px;top:0;bottom:0;background:var(--f4);opacity:.5}
+.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.stg button{background:var(--c);color:#fff;border-radius:12px;padding:12px;text-align:left;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}.stg b{font-size:18px;font-weight:800;line-height:1.15}.stg span{font-size:14px;font-weight:600}
+.sty{background:var(--c);color:#fff;border-radius:14px;padding:12px 16px 16px;display:grid;gap:6px;justify-items:start}.sty button{min-height:36px;font-weight:600;font-size:15px}.sty h2{font-size:30px!important}
+.fic{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0;font-size:15px;align-items:center}.fic dt{font-weight:700}.fic dd{margin:0}
+.drop{display:grid;gap:4px;justify-items:center;text-align:center;border:2px dashed var(--mute);border-radius:14px;padding:20px 14px;cursor:pointer;position:relative}.drop b{background:var(--hot);color:var(--hotink);border-radius:10px;padding:10px 18px;font-size:16px}.drop span{font-size:15px}.drop small{font-size:14px;color:var(--mute)}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.drop:focus-within{outline:3px solid var(--hot)}
+.dz::after{content:"Dépose ta tablature ici";position:fixed;inset:0;background:rgba(10,47,58,.88);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:800;z-index:9;pointer-events:none}
+.err{color:var(--link);font-weight:600;white-space:pre-line;margin-top:10px}.lib>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center}.lib .del{grid-template-columns:auto;font-size:14px;color:var(--mute);padding:0 10px}textarea.sel{width:100%;font:14px/1.45 ui-monospace,Consolas,monospace;padding:10px;resize:vertical;white-space:pre;overflow-x:auto}.secs{max-height:148px;overflow:auto}
+html[lang=en] .dz::after{content:"Drop your tab here"}
+.zn{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}.zn h4{margin:0;font-size:16px;font-weight:750}.zn .zs{display:inline-flex;gap:2px}.zn .zs button:first-child{border-radius:9px 3px 3px 9px}.zn .zs button:last-child{min-width:34px;padding:0;border-radius:3px 9px 9px 3px}.zn .zm{font-size:15px;font-weight:600}.zn form .sel{flex:1 1 140px}
+.hd{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.hd button{flex:none;min-height:36px;padding:0 12px;border-radius:8px;background:var(--bg);font-weight:600;font-size:14px}.hd button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:8px}.two .sel{width:100%;display:block;margin-top:4px}
+.pair>div{padding:10px 12px;border-radius:12px;display:grid;gap:2px}.pair>div.on{background:var(--soft)}.pair span{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.list.pair button{display:inline-flex;min-height:40px;padding:0 12px;background:var(--soft);font-weight:600;font-size:14px;border-radius:9px}.pair .on button{background:var(--bg)}.list.pair button.sel1{background:var(--hot);color:var(--hotink)}
+.pat{letter-spacing:1px;font-size:16px!important;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:90px;align-items:end}.days i{background:var(--hot);border-radius:3px 3px 0 0;min-height:2px}
+.big{font-size:34px;font-weight:800;line-height:1.1}
+@media(max-width:940px){#app{grid-template:auto minmax(230px,46%) auto minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"top" "stage" "deck" "panel"}#panel{border:0;border-top:1px solid var(--line)}#lane{height:128px}#views{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#views button{flex:none}#ctl{flex-wrap:nowrap;overflow-x:auto;padding-block:6px 8px;scrollbar-width:none}#ctl>*{flex:none}#tempo{flex:0 0 220px}}
+@media(max-width:940px){#zone{padding:6px 10px 2px 4px}#map{height:48px}}@media(max-width:560px){#zc{display:none}#map{height:44px}#lang button{padding:0 8px}}@media(max-height:560px) and (min-width:700px){#map{height:36px}#zone{padding-block:4px 0}}
+@media(max-width:940px){#tabs{display:flex;overflow-x:auto}#tabs button{padding:0 10px}}
+@media(max-width:560px){#top h1{font-size:17px}.seg button{padding:0 10px;font-size:14px}#top{padding:6px 12px;gap:8px}#app{grid-template-rows:auto minmax(220px,40%) auto minmax(0,1fr)}#lane{height:120px}#now{max-width:calc(100% - 28px)}#fing u{display:none}#fing [data-g]::before{content:attr(data-g) ' : '}#now h2{font-size:25px}#now p{font-size:13px;line-height:1.3}#fing span{padding:2px 6px}}
+@media(max-height:560px) and (min-width:700px){#app{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 320px;grid-template-areas:"top top" "stage panel" "deck panel"}#lane{height:84px}#ctl{flex-wrap:nowrap;overflow-x:auto}#ctl>*{flex:none}#top{padding:4px 12px}}
+</style>
+<aside id="panel" aria-label="Apprendre"><div id="tabs" role="tablist"></div><div id="body"></div></aside>
+</div>
+<script src="lib/three.min.js?v=20261227"></script>
+<script src="i18n.js?v=20261227"></script>
+<script>try{const l=localStorage.getItem('sw_lang');if(l=='fr'||l=='en'){LANG=l;document.documentElement.lang=l;}}catch(e){}
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(b)try{localStorage.setItem('sw_lang',b.dataset.lang);}catch(x){}});</script>
+<script src="handmesh.js?v=20261227"></script>
+<script src="hand.js?v=20261227"></script>
+<script src="guitar.js?v=20261227"></script>
+<script src="pose.js?v=20261227"></script>
+<script src="audio.js?v=20261227"></script>
+<script src="data.js?v=20261227"></script>
+<script src="songs.js?v=20261227"></script>
+<script src="styles.js?v=20261227"></script>
+<script src="content.js?v=20261227"></script>
+<script src="scene.js?v=20261227"></script>
+<script src="player.js?v=20261227"></script>
+<script src="zone.js?v=20261227"></script>
+<script src="ui.js?v=20261227"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frethand: learn guitar through the player’s eyes · Sodwave</title>
+<meta name="description" content="Frethand is a free guitar trainer for the browser and Windows. Watch a realistic 3D hand through the player’s eyes, follow 100 lessons in 16 styles, open your own tabs and loop just the solo. In English and French.">
+<meta name="theme-color" content="#050608">
+<link rel="canonical" href="https://www.sodwave.com/frethand/">
+<link rel="icon" href="/assets/v5/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sodwave">
+<meta property="og:title" content="Frethand: learn guitar through the player’s eyes · Sodwave">
+<meta property="og:description" content="Frethand is a free guitar trainer for the browser and Windows. Watch a realistic 3D hand through the player’s eyes, follow 100 lessons in 16 styles, open your own tabs and loop just the solo. In English and French.">
+<meta property="og:url" content="https://www.sodwave.com/frethand/">
+<meta property="og:image" content="https://www.sodwave.com/frethand/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/v5/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/v5/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site-v5.css?v=20261130b">
+<link rel="apple-touch-icon" href="/assets/v5/apple-touch-icon.png">
+<style>
+.nx-play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.nx-play>div{background:var(--paper-hi);border:1px solid var(--rule);border-top:4px solid var(--c,var(--y));border-radius:var(--r);padding:26px}
+.nx-play h3{font:800 34px/1 var(--fd);text-transform:uppercase}
+.nx-play p{color:var(--ink-2);margin:12px 0 20px}
+.nx-play .dl-meta{margin-top:14px}
+.nx-g{scroll-margin-top:90px}
+.nx-g .txt p{max-width:72ch;color:var(--ink-2)}
+.nx-g .txt p+p{margin-top:14px}
+.nx-g .steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:960px){.nx-g .steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nx-g .txt ul{color:var(--ink-2);max-width:72ch;margin:14px 0 0 1.1em;display:grid;gap:8px}
+.nx-g .txt b{color:var(--ink)}
+.nx-sha code{word-break:break-all}
+@media (max-width:760px){.nx-play,.nx-g .steps.four{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body class="lang-en">
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="fr">Aller au contenu</span></a>
+<div class="annc"><div class="wrap"><span><span class="en">New: the Patchroom plugin 1.0.2, for VST3 and CLAP.</span><span class="fr">Nouveau : le plugin Patchroom 1.0.2, en VST3 et CLAP.</span></span> <a href="/patchroom/#plugin"><span class="en">Get it free</span><span class="fr">L’obtenir gratuitement</span></a></div></div>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Sodwave, home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5l15.2 8.75v17.5L20 37.5 4.8 28.75v-17.5z" fill="#FF5A1F"/><path d="M8 20c2.67-7 5.33-7 8 0s5.33 7 8 0 5.33-7 8 0" fill="none" stroke="#050608" stroke-width="3.4" stroke-linecap="round"/></svg><b>SODWAVE</b></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <button class="mm-btn" type="button" aria-expanded="false" aria-controls="mm-products"><span class="en">Products</span><span class="fr">Produits</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+      <a href="/games/"><span class="en">Games</span><span class="fr">Jeux</span></a><a href="/community/"><span class="en">Community</span><span class="fr">Communauté</span></a><a href="/support/">Support</a><a href="/company/"><span class="en">Company</span><span class="fr">À propos</span></a>
+      <button class="lang" id="lang" type="button">EN / FR</button>
+    </nav>
+    <a class="btn pri sm dl" href="/support/#downloads"><span class="en">Downloads</span><span class="fr">Téléchargements</span></a>
+    <button class="menu" id="menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+  <div class="mega" id="mm-products" hidden><div class="mega-in">
+  <div class="c-o"><h4><a href="/instruments/"><span class="en">Instruments · firmware</span><span class="fr">Instruments · firmware</span></a></h4><ul>
+    <li><a href="/sloop/">SLOOP <small><span class="en">FM-1 · groovebox</span><span class="fr">FM-1 · groovebox</span></small></a></li><li><a href="/clipper/">Clipper <small><span class="en">FM-1 · synthesizer</span><span class="fr">FM-1 · synthé</span></small></a></li><li><a href="/siren/">SIREN <small><span class="en">FM-1 · self-writing rave</span><span class="fr">FM-1 · rave qui s’écrit seule</span></small></a></li><li><a href="/critical/">CRITICAL <small><span class="en">FM-1 · reactor synth</span><span class="fr">FM-1 · synthé réacteur</span></small></a></li>
+    <li><a href="/sloop-pro/">SLOOP Pro <small><span class="en">SMK-37 · groovebox</span><span class="fr">SMK-37 · groovebox</span></small></a></li><li><a href="/clipper-pro/">Clipper Pro <small><span class="en">SMK-37 · synthesizer</span><span class="fr">SMK-37 · synthé</span></small></a></li><li><a href="/openpocket/">OpenPocket <small><span class="en">guitar pedals</span><span class="fr">pédales guitare</span></small></a></li>
+  </ul><a class="all" href="/instruments/"><span class="en">All instruments →</span><span class="fr">Tous les instruments →</span></a></div>
+  <div class="c-b"><h4><a href="/software/"><span class="en">Software</span><span class="fr">Logiciels</span></a></h4><ul>
+    <li><a href="/software/#kraken">Kraken <small><span class="en">DAW in the browser</span><span class="fr">DAW dans le navigateur</span></small></a></li><li><a href="/leviathan/">LEVIATHAN <small><span class="en">studio for Windows</span><span class="fr">studio pour Windows</span></small></a></li><li><a href="/frethand/">Frethand <small><span class="en">learn guitar in 3D</span><span class="fr">la guitare en 3D</span></small></a></li><li><a href="/lab/">Kraken LAB <small><span class="en">build instruments</span><span class="fr">crée tes instruments</span></small></a></li><li><a href="/hub/">Kraken hub <small><span class="en">songs and presets</span><span class="fr">chansons et presets</span></small></a></li>
+  </ul><a class="all" href="/software/"><span class="en">All software →</span><span class="fr">Tous les logiciels →</span></a></div>
+  <div><div class="c-g"><h4><a href="/software/#plugins">Plugins</a></h4><ul><li><a href="/patchroom/#plugin">Patchroom plugin <small><span class="en">VST3 · CLAP</span><span class="fr">VST3 · CLAP</span></small></a></li></ul></div>
+    <div class="c-y" style="margin-top:26px"><h4><a href="/games/"><span class="en">Games</span><span class="fr">Jeux</span></a></h4><ul><li><a href="/patchroom/">Patchroom <small><span class="en">3D modular synth</span><span class="fr">synthé modulaire 3D</span></small></a></li><li><a href="/nations/">Nations <small><span class="en">nation simulator</span><span class="fr">simulateur de nation</span></small></a></li><li><a href="/aerosim/">AéroSim <small><span class="en">airline simulator</span><span class="fr">simulateur de compagnie aérienne</span></small></a></li></ul></div></div>
+  <a class="feat-card" href="/patchroom/#plugin"><img src="/assets/v4/patchroom-plugin.webp" alt="" width="1280" height="800" loading="lazy"><div><small><span class="en">NEW</span><span class="fr">NOUVEAU</span></small><b><span class="en">Patchroom plugin 1.0.2</span><span class="fr">Plugin Patchroom 1.0.2</span></b></div></a>
+</div></div>
+</header>
+<main id="main" style="--a:#3FA9FF" class="c-b">
+<div class="wrap crumb"><a href="/">Sodwave</a> / <a href="/software/"><span class="en">Software</span><span class="fr">Logiciels</span></a> / Frethand</div>
+
+<section class="ph">
+  <div class="wrap">
+    <div>
+      <p class="kind"><span class="en">Guitar trainer · browser and Windows</span><span class="fr">Apprendre la guitare · navigateur et Windows</span></p>
+      <h1>Frethand</h1>
+      <p class="tag"><span class="en">Learn guitar through the player’s eyes.</span><span class="fr">Apprends la guitare avec les yeux du joueur.</span></p>
+      <p class="lead"><span class="en">Watch a realistic hand play in 3D, from where your own eyes would be. Every finger is numbered and lands on its string in time with the tab, on electric or acoustic guitar.</span><span class="fr">Regarde une main réaliste jouer en 3D, vue de là où seraient tes propres yeux. Chaque doigt est numéroté et se pose sur sa corde au rythme de la tablature, à la guitare électrique ou acoustique.</span></p>
+      <div class="btns"><a class="btn pri" href="/frethand/app/"><span class="en">Open in the browser</span><span class="fr">Ouvrir dans le navigateur</span></a><a class="btn" href="/frethand/download/Frethand-1.0.0-windows.zip" download><span class="en">Download for Windows</span><span class="fr">Télécharger pour Windows</span></a></div>
+      <p class="dl-meta"><span class="en">Free · beta 1.0.0 · nothing to install in the browser · 5 MB zip for Windows, works offline</span><span class="fr">Gratuit · bêta 1.0.0 · rien à installer dans le navigateur · zip de 5 Mo pour Windows, marche hors ligne</span></p>
+      <dl class="specs"><div><dt>Version</dt><dd>1.0.0</dd></div><div><dt><span class="en">Status</span><span class="fr">Statut</span></dt><dd><span class="st beta"><span class="en">Beta</span><span class="fr">Bêta</span></span></dd></div><div><dt><span class="en">Runs on</span><span class="fr">Tourne sur</span></dt><dd><span class="en">Recent Chrome or Edge · Windows 10 and 11, 64-bit</span><span class="fr">Chrome ou Edge récent · Windows 10 et 11, 64 bits</span></dd></div><div><dt><span class="en">Languages</span><span class="fr">Langues</span></dt><dd>English, Français</dd></div><div><dt><span class="en">Price</span><span class="fr">Prix</span></dt><dd><span class="en">Free, no account</span><span class="fr">Gratuit, sans compte</span></dd></div></dl>
+    </div>
+    <div class="ph-media flat"><img src="/frethand/img/hero.webp" alt="Frethand: the hand on the neck with numbered nails, the tab below and the solo selected on the song map" width="1280" height="760"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <nav class="subnav" aria-label="On this page" style="margin-bottom:40px"><a href="#features"><span class="en">Features</span><span class="fr">Fonctions</span></a><a href="#start"><span class="en">Get started</span><span class="fr">Pour commencer</span></a><a href="#get"><span class="en">Get it</span><span class="fr">L’obtenir</span></a><a href="#faq">FAQ</a><a href="#credits"><span class="en">Credits</span><span class="fr">Crédits</span></a></nav>
+    <div class="sh one" id="features"><h2><span class="en">What it does</span><span class="fr">Ce que ça fait</span></h2></div>
+    <ul class="feat"><li><h3><span class="en">Through your own eyes</span><span class="fr">Avec tes propres yeux</span></h3><p><span class="en">The camera sits where the player’s eyes are. You see the fretting hand exactly as you see yours, with five other angles when you need them.</span><span class="fr">La caméra est à la place des yeux du joueur. Tu vois la main gauche exactement comme tu vois la tienne, avec cinq autres angles au besoin.</span></p></li><li><h3><span class="en">Numbered fingers</span><span class="fr">Des doigts numérotés</span></h3><p><span class="en">Each nail has its colour and number, the same as in the tab below. You always know which finger goes where, and which one moves next.</span><span class="fr">Chaque ongle a sa couleur et son numéro, les mêmes que dans la tablature. Tu sais toujours quel doigt va où, et lequel bouge ensuite.</span></p></li><li><h3><span class="en">A path from zero to the stage</span><span class="fr">Un parcours de zéro à la scène</span></h3><p><span class="en">100 lessons in order, each with a goal tempo, plus a daily session of 15, 30 or 60 minutes.</span><span class="fr">100 leçons dans l’ordre, chacune avec un tempo à atteindre, et une séance du jour de 15, 30 ou 60 minutes.</span></p></li><li><h3><span class="en">16 styles</span><span class="fr">16 styles</span></h3><p><span class="en">Blues, rock, metal, punk, folk, country, funk, soul, jazz, gypsy jazz, bossa, reggae, flamenco, classical, Celtic and African music, each with its own sound and drums.</span><span class="fr">Blues, rock, metal, punk, folk, country, funk, soul, jazz, manouche, bossa, reggae, flamenco, classique, celtique et musiques africaines, chacun avec son son et sa batterie.</span></p></li><li><h3><span class="en">Your own tabs</span><span class="fr">Tes propres tablatures</span></h3><p><span class="en">Open Guitar Pro, MusicXML, MIDI or text files. When the file has no fingering, the 3D hand works one out.</span><span class="fr">Ouvre des fichiers Guitar Pro, MusicXML, MIDI ou texte. Quand le fichier n’a pas de doigtés, la main 3D en trouve.</span></p></li><li><h3><span class="en">Just the solo</span><span class="fr">Juste le solo</span></h3><p><span class="en">Drag over the song map to pick a passage, or let the app look for the solo. Loop it, slow it down, then speed up a little every pass.</span><span class="fr">Glisse sur la carte du morceau pour choisir un passage, ou laisse l’app chercher le solo. Joue-le en boucle, ralentis-le, puis accélère un peu à chaque tour.</span></p></li><li><h3><span class="en">It listens to you</span><span class="fr">Elle t’écoute</span></h3><p><span class="en">Turn on the mic and the tab waits for the right note before moving on. There is a tuner too.</span><span class="fr">Active le micro et la tablature attend la bonne note avant d’avancer. Il y a aussi un accordeur.</span></p></li><li><h3><span class="en">Endless practice</span><span class="fr">De quoi jouer sans fin</span></h3><p><span class="en">33 well-known public-domain tunes, 16 original songs with a full band, chords, scales, and a solo generator in the style and key you choose.</span><span class="fr">33 airs connus du domaine public, 16 morceaux originaux avec tout le groupe, des accords, des gammes, et un générateur de solos dans le style et le ton de ton choix.</span></p></li></ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="gal two">
+      <figure><img src="/frethand/img/chords.webp" alt="Chord dictionary: an A minor barre chord on the 3D neck" width="1280" height="760" loading="lazy"><figcaption><span class="en">The chord dictionary shows every shape on the neck, with the fingers in place.</span><span class="fr">Le dictionnaire d’accords montre chaque forme sur le manche, avec les doigts en place.</span></figcaption></figure>
+      <figure><img src="/frethand/img/styles.webp" alt="Acoustic guitar and the list of styles" width="1280" height="760" loading="lazy"><figcaption><span class="en">Electric or acoustic: the guitar and the sound follow the style.</span><span class="fr">Électrique ou acoustique : la guitare et le son suivent le style.</span></figcaption></figure>
+      <figure><img src="/frethand/img/scales.webp" alt="Both hands and a scale over the whole neck" width="1280" height="760" loading="lazy"><figcaption><span class="en">See both hands at once, or a scale over the whole neck.</span><span class="fr">Vois les deux mains en même temps, ou une gamme sur tout le manche.</span></figcaption></figure>
+      <figure><img src="/frethand/img/tabs.webp" alt="Opening your own tab files" width="1280" height="760" loading="lazy"><figcaption><span class="en">Drop your tab files in the window and play them.</span><span class="fr">Dépose tes fichiers de tablature dans la fenêtre et joue-les.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="start">
+  <div class="wrap">
+    <div class="sh one"><h2><span class="en">Get started</span><span class="fr">Pour commencer</span></h2></div>
+    <ol class="steps">
+      <li><h3><span class="en">Tune up</span><span class="fr">Accorde-toi</span></h3><p><span class="en">Open Tools and tune your guitar with the mic, or by ear, string by string.</span><span class="fr">Ouvre Outils et accorde ta guitare au micro, ou à l’oreille, corde par corde.</span></p></li>
+      <li><h3><span class="en">Pick a session</span><span class="fr">Choisis une séance</span></h3><p><span class="en">In Path, choose 15, 30 or 60 minutes. The warm-up, the lesson and the review follow one another.</span><span class="fr">Dans Parcours, choisis 15, 30 ou 60 minutes. L’échauffement, la leçon et la révision s’enchaînent.</span></p></li>
+      <li><h3><span class="en">Play your songs</span><span class="fr">Joue tes chansons</span></h3><p><span class="en">In My tabs, open a file, press “Find the solo” and start at half speed.</span><span class="fr">Dans Mes tabs, ouvre un fichier, touche « Trouver le solo » et commence à la moitié de la vitesse.</span></p></li>
+    </ol>
+    <div class="keys" aria-label="Keys"><span><kbd><span class="en">Space</span><span class="fr">Espace</span></kbd><span class="en">play or pause</span><span class="fr">jouer ou pause</span></span><span><kbd>← →</kbd><span class="en">note by note</span><span class="fr">note par note</span></span><span><kbd>↑ ↓</kbd>tempo</span><span><kbd>D</kbd><span class="en">start of the passage</span><span class="fr">début du passage</span></span><span><kbd>F</kbd><span class="en">end of the passage</span><span class="fr">fin du passage</span></span></div>
+  </div>
+</section>
+
+<section class="sec" id="get">
+  <div class="wrap">
+    <div class="sh one"><h2><span class="en">Get it</span><span class="fr">L’obtenir</span></h2></div>
+    <div class="nx-play c-b">
+      <div><h3><span class="en">In the browser</span><span class="fr">Dans le navigateur</span></h3><p><span class="en">Nothing to install. The first load takes a few seconds (about 4 MB).</span><span class="fr">Rien à installer. Le premier chargement prend quelques secondes (environ 4 Mo).</span></p><a class="btn pri" href="/frethand/app/"><span class="en">Open in the browser</span><span class="fr">Ouvrir dans le navigateur</span></a><p class="dl-meta"><span class="en">Your progress and tabs stay in this browser.</span><span class="fr">Ta progression et tes tablatures restent dans ce navigateur.</span></p></div>
+      <div><h3>Windows</h3><p><span class="en">The same app in its own window, fully offline. Unzip, then launch Frethand.exe. It uses Microsoft Edge, already in Windows, or Google Chrome.</span><span class="fr">La même app dans sa propre fenêtre, entièrement hors ligne. Décompresse, puis lance Frethand.exe. Elle utilise Microsoft Edge, déjà dans Windows, ou Google Chrome.</span></p><a class="btn col" href="/frethand/download/Frethand-1.0.0-windows.zip" download><span class="en">Download for Windows</span><span class="fr">Télécharger pour Windows</span></a><p class="dl-meta"><span class="en">Version 1.0.0 · 5 MB zip · Windows 10 and 11, 64-bit · nothing to install</span><span class="fr">Version 1.0.0 · zip de 5 Mo · Windows 10 et 11, 64 bits · rien à installer</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="notes">
+      <div><h2><span class="en">Before you play</span><span class="fr">Avant de jouer</span></h2></div>
+      <div><ul>
+        <li><span class="en">This is a beta: tell us what you find.</span><span class="fr">C’est une bêta : dis-nous ce que tu trouves.</span></li>
+        <li><span class="en">Windows: the app is not signed yet, so SmartScreen may warn the first time: click <b>More info</b>, then <b>Run anyway</b>.</span><span class="fr">Windows : l’app n’est pas encore signée, donc SmartScreen peut avertir la première fois : clique <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</span></li>
+        <li><span class="en">Without a section named “Solo” in the file, “Find the solo” is a guess. Adjust the edges if needed.</span><span class="fr">Sans section nommée « Solo » dans le fichier, « Trouver le solo » est une estimation. Ajuste les bords au besoin.</span></li>
+        <li><span class="en">Sharp pain in the hand or wrist means stop and rest.</span><span class="fr">Une douleur vive à la main ou au poignet veut dire : arrête et repose-toi.</span></li>
+        <li class="nx-sha"><span class="en">SHA-256 of the zip:</span><span class="fr">SHA-256 du zip :</span> <code>38ab1756d262f91940612ef899b29f1e311d22280fbb5fed02694beb07a1b31d</code></li>
+      </ul><div class="lnk"><a class="btn sm" href="/frethand/download/Frethand-1.0.0-windows.zip" download><span class="en">Download 1.0.0</span><span class="fr">Télécharger 1.0.0</span></a><a class="btn sm" href="mailto:sodwavecontact@gmail.com?subject=Frethand%201.0.0"><span class="en">Report a bug</span><span class="fr">Signaler un bug</span></a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sh one"><h2>FAQ</h2></div>
+    <div class="faq"><details><summary><span class="en">Is it free?</span><span class="fr">C’est gratuit ?</span></summary><p><span class="en">Yes. No account, no ads, no purchases.</span><span class="fr">Oui. Pas de compte, pas de pub, pas d’achat.</span></p></details><details><summary><span class="en">Does it work without internet?</span><span class="fr">Ça marche sans Internet ?</span></summary><p><span class="en">The Windows version does, completely. The browser version needs the internet to load.</span><span class="fr">La version Windows, oui, entièrement. La version navigateur a besoin d’Internet pour se charger.</span></p></details><details><summary><span class="en">Where are my progress and my tabs?</span><span class="fr">Où sont ma progression et mes tablatures ?</span></summary><p><span class="en">They stay on your device: in this browser, or in the app’s folder on Windows. Your files are not sent anywhere. To move your progress between the two, use Tools, Transfer my progress.</span><span class="fr">Elles restent sur ton appareil : dans ce navigateur, ou dans le dossier de l’app sous Windows. Tes fichiers ne sont envoyés nulle part. Pour passer ta progression de l’une à l’autre, va dans Outils, Transférer ma progression.</span></p></details><details><summary><span class="en">Is my playing recorded?</span><span class="fr">Est-ce que mon jeu est enregistré ?</span></summary><p><span class="en">No. The mic is only used while you ask for it, to recognize the notes on your device.</span><span class="fr">Non. Le micro sert seulement quand tu le demandes, pour reconnaître les notes sur ton appareil.</span></p></details><details><summary><span class="en">Windows warns me when I open the app.</span><span class="fr">Windows m’avertit à l’ouverture.</span></summary><p><span class="en">The app is not signed yet, so SmartScreen may warn the first time: click More info, then Run anyway. You can check the zip against the SHA-256 above.</span><span class="fr">L’app n’est pas encore signée, donc SmartScreen peut avertir la première fois : clique Informations complémentaires, puis Exécuter quand même. Tu peux vérifier le zip avec le SHA-256 plus haut.</span></p></details><details><summary><span class="en">Does it work on a phone?</span><span class="fr">Ça marche sur téléphone ?</span></summary><p><span class="en">Yes, in the browser, but a computer or a tablet gives the hand much more room.</span><span class="fr">Oui, dans le navigateur, mais un ordinateur ou une tablette laisse beaucoup plus de place à la main.</span></p></details></div>
+  </div>
+</section>
+
+<section class="sec" id="credits">
+  <div class="wrap">
+    <div class="notes">
+      <div><h2><span class="en">Credits</span><span class="fr">Crédits</span></h2></div>
+      <div><ul>
+        <li><span class="en"><b>Hands:</b> based on the MakeHuman model (public domain, CC0).</span><span class="fr"><b>Mains :</b> d’après le modèle MakeHuman (domaine public, CC0).</span></li>
+        <li><span class="en"><b>3D:</b> three.js (MIT). <b>Guitar Pro and MusicXML files:</b> alphaTab (MPL 2.0). <b>Font:</b> Archivo (SIL Open Font License).</span><span class="fr"><b>3D :</b> three.js (MIT). <b>Fichiers Guitar Pro et MusicXML :</b> alphaTab (MPL 2.0). <b>Police :</b> Archivo (SIL Open Font License).</span></li>
+        <li><span class="en">The full notices are in <a href="/frethand/app/LICENCES.txt">LICENCES.txt</a>.</span><span class="fr">Les mentions complètes sont dans <a href="/frethand/app/LICENCES.txt">LICENCES.txt</a>.</span></li>
+      </ul><p class="based"><span class="en">Guitar Pro is a trademark of its owner. Frethand is not affiliated with it.</span><span class="fr">Guitar Pro est une marque de son propriétaire. Frethand n’y est pas affilié.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sh one"><h2><span class="en">Also from Sodwave</span><span class="fr">Aussi chez Sodwave</span></h2></div>
+    <ul class="more"><li><a href="/openpocket/"><img src="/assets/v4/scr-openpocket.webp" alt="" width="64" height="64" loading="lazy"><span><b>OpenPocket</b><span class="en">Guitar pedals</span><span class="fr">Pédales guitare</span></span></a></li><li><a href="/kraken/"><img src="/assets/v4/scr-kraken.webp" alt="" width="64" height="64" loading="lazy"><span><b>Kraken</b><span class="en">DAW in the browser</span><span class="fr">DAW dans le navigateur</span></span></a></li><li><a href="/leviathan/"><img src="/assets/v4/scr-leviathan.webp" alt="" width="64" height="64" loading="lazy"><span><b>LEVIATHAN</b><span class="en">Studio for Windows</span><span class="fr">Studio pour Windows</span></span></a></li></ul>
+  </div>
+</section>
+</main>
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="brand" href="/" aria-label="Sodwave, home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5l15.2 8.75v17.5L20 37.5 4.8 28.75v-17.5z" fill="#FF5A1F"/><path d="M8 20c2.67-7 5.33-7 8 0s5.33 7 8 0 5.33-7 8 0" fill="none" stroke="#050608" stroke-width="3.4" stroke-linecap="round"/></svg><b>SODWAVE</b></a>
+      <p><span class="en">Free instruments, firmware, studios and games, made by Sam.</span><span class="fr">Des instruments, firmwares, studios et jeux gratuits, faits par Sam.</span></p>
+      <div class="ft-soc"><a href="https://github.com/isod89" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@isod89" target="_blank" rel="noopener">YouTube</a><a href="https://ko-fi.com/sodwave" target="_blank" rel="noopener">Ko-fi</a></div>
+    </div>
+    <div class="ft-grid">
+      <div><h4><span class="en">Instruments</span><span class="fr">Instruments</span></h4><a href="/sloop/">SLOOP</a><a href="/clipper/">Clipper</a><a href="/siren/">SIREN</a><a href="/critical/">CRITICAL</a><a href="/sloop-pro/">SLOOP Pro</a><a href="/clipper-pro/">Clipper Pro</a><a href="/openpocket/">OpenPocket</a></div>
+      <div><h4><span class="en">Software & plugins</span><span class="fr">Logiciels & plugins</span></h4><a href="/software/#kraken">Kraken</a><a href="/frethand/">Frethand</a><a href="/lab/">Kraken LAB</a><a href="/leviathan/">LEVIATHAN</a><a href="/patchroom/#plugin"><span class="en">Patchroom plugin</span><span class="fr">Plugin Patchroom</span></a></div>
+      <div><h4><span class="en">Games & community</span><span class="fr">Jeux & communauté</span></h4><a href="/patchroom/">Patchroom</a><a href="/nations/">Nations</a><a href="/aerosim/">AéroSim</a><a href="/hub/"><span class="en">Kraken hub</span><span class="fr">Hub Kraken</span></a><a href="/community/"><span class="en">Patchroom Community</span><span class="fr">Communauté Patchroom</span></a><a href="/community/#engines"><span class="en">Community engines</span><span class="fr">Moteurs de la communauté</span></a></div>
+      <div><h4>Support</h4><a href="/support/#downloads"><span class="en">Downloads</span><span class="fr">Téléchargements</span></a><a href="/support/#guides"><span class="en">Install guides</span><span class="fr">Guides d’installation</span></a><a href="/support/#faq">FAQ</a><a href="mailto:sodwavecontact@gmail.com?subject=Bug"><span class="en">Report a bug</span><span class="fr">Signaler un bug</span></a></div>
+      <div><h4><span class="en">Company</span><span class="fr">À propos</span></h4><a href="/company/"><span class="en">About Sodwave</span><span class="fr">Qui est Sodwave</span></a><a href="/company/#contact"><span class="en">Work with us</span><span class="fr">Travailler avec nous</span></a><a href="mailto:sodwavecontact@gmail.com">Contact</a><a href="https://github.com/isod89" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="ft-bot"><span>© <span id="yr">2026</span> Sodwave</span><span><span class="en">Not affiliated with M-VAVE or Donner. Patchroom is free but not open source; the other Sodwave projects are GPL-3.0.</span><span class="fr">Non affilié à M-VAVE ni à Donner. Patchroom est gratuit mais pas open source ; les autres projets Sodwave sont sous GPL-3.0.</span></span></div>
+  </div>
+</footer>
+<script src="/assets/site-v5.js?v=20261130b"></script>
+</body>
+</html>
