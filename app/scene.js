@@ -47,8 +47,8 @@ function rightHand(o) { // o : {mode, y, z, x, fl:[4], th}
   if (o.mode == 'pick') {
     const P = V3(-o.x, o.y, .22 + o.z), q = rhQ(o.roll || 0), L = V3(1, 0, 0).applyQuaternion(q), D = V3(0, 1, 0).applyQuaternion(q), F = V3(0, 0, 1).applyQuaternion(q);
     const at = (l, d, f) => P.clone().addScaledVector(L, l).addScaledVector(D, d).addScaledVector(F, f);
-    const p = at(2.3, 3.7, -4.4), tips = [at(.15, 1.45, .35), at(2.6, 1.5, -.6), at(4.3, 1.5, -1.3), at(5.8, 1.6, -2.2)];
-    H.pose(p, q, tips, at(-.75, 1.55, -.55), D.clone().multiplyScalar(.8).addScaledVector(L, -.6).normalize(), V3(-.72, -.62, .3));
+    const p = at(2.35, 3.55, -4.07), tips = [at(.53, 1.27, .12), at(2.6, 1.5, -.6), at(4.3, 1.5, -1.3), at(5.8, 1.6, -2.2)];
+    H.pose(p, q, tips, at(-.1, 1.15, -.53), D.clone().multiplyScalar(.86).addScaledVector(L, -.51).normalize(), V3(-.72, -.62, .3));
     W.pick.visible = true; W.pick.position.set(o.x, o.y, .2 + o.z); W.pick.rotation.set(-.12 + (o.roll || 0) * .4, .2, .22);
   } else if (o.mode == 'tap') {
     const F = V3(.3, .9, -.35).normalize(), q = rhQ(0, F, V3(.1, .3, .95)), x = -o.x, y = o.y, p = V3(x - 1.5, y - 5.2, 4.6), L = V3(1, 0, 0).applyQuaternion(q);

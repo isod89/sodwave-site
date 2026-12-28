@@ -61,7 +61,7 @@ function schedule() {
 }
 setInterval(schedule, 40);
 /* ---- images clés ---- */
-const poseOf = e => e.pose || (e.pose = lhPose(e.sh, e.pos, e.n[0].s));
+const poseOf = e => e.pk == W.kind && e.pose || (e.pk = W.kind, e.pose = lhPose(e.sh, e.pos, e.n[0].s));
 const cur = { p: V3(), q: new THREE.Quaternion(), T: [V3(), V3(), V3(), V3()], th: V3(), init: 0 };
 function strike(e) { const now = performance.now(); if (/\//.test(e.n[0].x)) return; e.n.forEach((n, k) => setTimeout(() => { const st = W.g.strings[n.s]; st.amp = (e.dead ? .05 : /m/.test(n.x) ? .07 : e.strum ? .12 : .15) * (BS() ? 1.5 : n.s > 3 ? 1.15 : .85); st.mute = /m/.test(n.x) || e.dead; }, e.strum ? k * 14 : 0)); e.n.forEach(n => P.hit[n.s] = now); P.hitE = e; P.hitT = now; }
 function hands(dt, time) {
@@ -80,7 +80,7 @@ function hands(dt, time) {
   if (E.length && a.n[0] && /[bd~]/.test(a.n[0].x) && e < .3) { const n = a.n[0], ts = playing && !P.wait ? (pos - a.t) / bs : (performance.now() - (P.hitT || 0)) / 1000, am = (/b/.test(n.x) ? 1 : /d/.test(n.x) ? .55 : 0) * sstep(.06, .3, ts); let dy = am * .95; if (/~/.test(n.x) && ts > .18) dy += .13 * Math.sin(ts * 34) * Math.min(1, (ts - .18) * 4); dy *= n.s <= NS / 2 ? -1 : 1; dy *= 1 - e / .3; S[n.s].dy = dy; const y0 = strY(n.s, 10) + dy; for (let s = 1; s <= NS; s++) if (s != n.s) { const yy = strY(s, 10); if ((yy - strY(n.s, 10)) * dy > 0 && Math.abs(dy) > Math.abs(yy - strY(n.s, 10)) - .1) S[s].dy = Math.sign(dy) * (Math.abs(dy) - Math.abs(yy - strY(n.s, 10)) + .1); } A.press.forEach((z, k) => { if (z) T[k].y += dy; }); p.y += dy * .35; q.premultiply(new THREE.Quaternion().setFromAxisAngle(V3(1, 0, 0), dy * .07)); }
   const kf = playing && !P.dirty2 ? 1 : 1 - Math.exp(-dt * 11); if (!cur.init) { cur.p.copy(p); cur.q.copy(q); T.forEach((t, k) => cur.T[k].copy(t)); cur.th.copy(th); cur.init = 1; } cur.p.lerp(p, kf); cur.q.slerp(q, kf); T.forEach((t, k) => cur.T[k].lerp(t, kf)); cur.th.lerp(th, kf);
   if (playing && P.soft > 0) P.soft -= dt;
-  const br = Math.sin(time * 1.3) * .02; const pp = cur.p.clone(); pp.z += br; W.L.pose(pp, cur.q, cur.T, cur.th, V3(-.45, 0, -1).normalize(), V3(.16, .78, -.6));
+  const br = Math.sin(time * 1.3) * .02; const pp = cur.p.clone(); pp.z += br; W.L.pose(pp, cur.q, cur.T, cur.th, UPT, armDir(pp, cur.q));
   W.hx += (cur.p.x - W.hx) * (1 - Math.exp(-dt * 2.6));
   // main droite
   const now = performance.now(); if (P.tap) { const nx = E.findIndex((z, k) => k >= Math.max(0, i) && /t/.test(z.n[0].x)), tE = E[nx < 0 ? E.findIndex(z => /t/.test(z.n[0].x)) : nx], hitA = /t/.test(a.n[0].x), dt1 = hitA ? (playing ? (pos - a.t) / bs : 0) : 9, till = (((tE.t - pos) % L + L) % L) / bs; const n = hitA ? a.n[0] : tE.n[0]; const z = hitA && dt1 < .1 ? 0 : 1.3 * Math.min(sstep(0, .09, till), hitA ? sstep(.08, .16, dt1) : 1); P.tx = P.tx == null ? fretX(n.f) - .7 : P.tx + (fretX(n.f) - .7 - P.tx) * .3; rightHand({ mode: 'tap', x: P.tx, y: strY(n.s, 32), z }); }

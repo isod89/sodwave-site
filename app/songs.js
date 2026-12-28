@@ -9,7 +9,9 @@ function fingerChord(ns, open = []) {
   const F = ns.filter(n => n.f > 0).sort((a, b) => a.f - b.f || b.s - a.s); if (!F.length) return { g: {}, sh: {}, pos: 0 };
   const mn = F[0].f, mx = F[F.length - 1].f; if (mx - mn > 5) return null; const g = {}, sh = {}; let rest = F, next = 1; const low = F.filter(n => n.f == mn), ss = low.map(n => n.s), a = Math.min(...ss), b = Math.max(...ss);
   const free = !open.some(s => s > a && s < b), adj = b - a == low.length - 1;
-  if (low.length > 1 && free && (F.length > 4 || F.length > low.length || low.length == 2 && adj && F.length == 2 || low.length > 3 || low.length == 3 && adj && b == 6)) { sh[1] = { s: a, f: mn, s2: b }; low.forEach(n => g[n.s] = 1); rest = F.filter(n => n.f > mn); next = 2; }
+  // forme du ré (deux notes dans une case, la troisième juste derrière) et la à vide : un doigt par note, pas de barré
+  const solo = low.length == 2 && F.length <= 4 && (!adj ? F.some(n => n.s > a && n.s < b && n.f == mn + 1) : open.includes(a - 1));
+  if (low.length > 1 && free && !solo && (F.length > 4 || F.length > low.length || low.length == 2 && adj && F.length == 2 || low.length > 3 || low.length == 3 && adj && (b == 6 || mn > 4))) { sh[1] = { s: a, f: mn, s2: b }; low.forEach(n => g[n.s] = 1); rest = F.filter(n => n.f > mn); next = 2; }
   for (let i = 0; i < rest.length; i++) {
     const n = rest[i], left = rest.length - i - 1; let k = Math.max(next, Math.min(n.f - mn + 1, 4 - left)); if (k > 4) { const p = rest[i - 1]; if (p && p.f == n.f && Math.abs(p.s - n.s) == 1) { const q = sh[g[p.s]]; q.s2 = Math.max(q.s2 || q.s, n.s); q.s = Math.min(q.s, n.s); g[n.s] = g[p.s]; continue; } return null; }
     g[n.s] = k; sh[k] = { s: n.s, f: n.f }; next = k + 1;
