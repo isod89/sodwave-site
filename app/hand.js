@@ -114,6 +114,12 @@ function solveThumb(q, org, T, tn) {
     P[3].copy(T); for (let i = 2; i >= 0; i--) P[i].sub(P[i + 1]).setLength(l[i]).add(P[i + 1]);
     P[0].copy(b); for (let i = 1; i < 4; i++) P[i].sub(P[i - 1]).setLength(l[i - 1]).add(P[i - 1]);
   }
+  // pli réparti sur les deux articulations, comme un vrai pouce, au lieu de tout mettre dans la dernière phalange
+  const e1 = T.clone().sub(P[0]), D = e1.length() || 1e-3; e1.multiplyScalar(1 / D); const e2 = P[1].clone().add(P[2]).multiplyScalar(.5).sub(P[0]); e2.addScaledVector(e1, -e2.dot(e1));
+  if (D < l[0] + l[1] + l[2] - .004 && e2.length() > .02) {
+    e2.normalize(); const E = f => { const a = .8 * f, c = a + f; return [l[0] + l[1] * Math.cos(a) + l[2] * Math.cos(c), l[1] * Math.sin(a) + l[2] * Math.sin(c)]; }; let lo = 0, hi = 1.7; for (let k = 0; k < 20; k++) { const m = (lo + hi) / 2, z = E(m); Math.hypot(z[0], z[1]) > D ? lo = m : hi = m; }
+    const z = E(lo), a0 = Math.atan2(z[1], z[0]); [a0, a0 - .8 * lo, a0 - 1.8 * lo].forEach((a, k) => P[k + 1].copy(P[k]).addScaledVector(e1, l[k] * Math.cos(a)).addScaledVector(e2, l[k] * Math.sin(a)));
+  }
   const d = [0, 1, 2].map(i => P[i + 1].clone().sub(P[i]).normalize()), n0 = H.n.map(v => v.clone().applyQuaternion(q));
   const n = [.2, .65, 1].map((w, i) => { const m = n0[i].clone().lerp(tn, w); return m.addScaledVector(d[i], -m.dot(d[i])).normalize(); });
   return { P, d, n };
