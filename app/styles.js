@@ -31,8 +31,6 @@ const GV = {
   afro: { n: 16, k: [0, 4, 8, 12], r: [0, 3, 6, 10, 12], h: [2, 6, 10, 14], b: [[0, 1, .4], [.75, 3, .25], [1.5, 5, .4], [2, 1, .4], [2.75, 5, .25], [3.5, 3, .4]] },
   doux: { n: 4, h: [0, 1, 2, 3] }
 };
-// Sons : saturation, médiums, réverbération, coupe-haut acoustique
-const TONES = { clair: [0], chaud: [0, 0, .2, 0, 2600], crunch: [3.2, 3, .18], rock: [9, 3, .16], metal: [26, -5, .07], punk: [15, 4, .08], folk: [0, 0, .16, 14000], nylon: [0, 0, .24, 3300], surf: [0, 0, .5, 0, 7000] };
 
 // basse + accord : la « pompe » de la country, du folk et du trad
 function boom(chs, o = {}) { const ev = [], chords = []; let t = 0; const B = o.beats || 4; chs.forEach(([nm, bars = 1]) => { const c = C(nm); chords.push({ t, name: c.name, c, d: bars * B }); for (let b = 0; b < bars; b++) for (let q = 0; q < B; q++) { const T = t + b * B + q, bass = B == 3 ? q == 0 : q % 2 == 0; if (bass) { const alt = B == 4 && q == 2 || B == 3 && b % 2; let s = c.low; if (alt) s = c.low == 6 ? (c.fr[1] == null ? 4 : 5) : c.low == 5 ? 4 : 3; const f = c.fr[6 - s]; ev.push({ t: T, d: 1, n: [{ s, f: f || 0, g: c.fg[6 - s], x: '' }], sh: c.sh, pos: c.pos, c, dir: 'D', ring: true }); } else { const hi = u => { const e = chordEv(c, T + u, o.du ? .5 : 1, u ? 'U' : 'D', 0, 0); e.n = e.n.filter(n => n.s <= Math.min(4, c.low - 1)); return e; }; ev.push(hi(0)); if (o.du) ev.push(hi(.5)); } } t += bars * B; }); return { ev, chords, len: t, sig: B, ...o }; }

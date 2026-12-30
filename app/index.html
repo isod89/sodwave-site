@@ -101,13 +101,13 @@ input[type=range]{accent-color:var(--hot)}
 <select class="sel" id="loop" aria-label="Boucle"><option value="all">Boucle : tout</option><option value="1">Boucle : 1 mesure</option><option value="2">Boucle : 2 mesures</option><option value="4">Boucle : 4 mesures</option><option value="8">Boucle : 8 mesures</option><option value="off">Sans boucle</option></select>
 <select class="sel" id="beat" aria-label="Accompagnement rythmique"><option value="click">Métronome</option><option value="drum">Batterie</option><option value="band">Batterie et basse</option><option value="off">Guitare seule</option></select>
 <select class="sel" id="trainer" aria-label="Accélération"><option value="0">Tempo fixe</option><option value="3">+3 bpm par tour</option><option value="5">+5 bpm par tour</option></select>
-<button id="drv" aria-pressed="false">Saturation</button></div>
+<button id="drv" aria-pressed="false"></button></div>
 </section>
 
 <style>
 #panel{grid-area:panel;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column}
-#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:4px 8px 0;border-bottom:1px solid var(--line);scrollbar-width:none;flex:none}
-#tabs button{flex:none;min-height:44px;padding:0 4px;font-weight:600;font-size:14.5px;color:var(--mute);flex:1 0 auto;border-bottom:3px solid transparent}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:4px 8px 0;border-bottom:1px solid var(--line);scrollbar-width:none;flex:none}
+#tabs button{flex:none;min-height:40px;padding:0 4px;font-weight:600;font-size:14.5px;color:var(--mute);flex:1 0 auto;border-bottom:3px solid transparent}
 #tabs button[aria-selected=true]{color:var(--ink);border-color:var(--hot)}
 #body{overflow-y:auto;padding:16px;flex:1;display:flex;flex-direction:column;gap:18px}
 #body h2{font-size:23px;font-weight:800;font-stretch:110%;line-height:1.1}
@@ -147,6 +147,15 @@ html[lang=en] .dz::after{content:"Drop your tab here"}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:8px}.two .sel{width:100%;display:block;margin-top:4px}
 .pair>div{padding:10px 12px;border-radius:12px;display:grid;gap:2px}.pair>div.on{background:var(--soft)}.pair span{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.list.pair button{display:inline-flex;min-height:40px;padding:0 12px;background:var(--soft);font-weight:600;font-size:14px;border-radius:9px}.pair .on button{background:var(--bg)}.list.pair button.sel1{background:var(--hot);color:var(--hotink)}
 .pat{letter-spacing:1px;font-size:16px!important;overflow-wrap:anywhere}
+#drv{display:inline-flex;gap:.35em;align-items:center;max-width:100%}#drv span{font-weight:500}#drv b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.peds{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ped:last-child:nth-child(odd){grid-column:1/-1}
+.ped{border-radius:12px;background:var(--soft);display:flex;flex-direction:column;gap:8px;padding:0 0 12px;overflow:hidden}
+.ped button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;min-height:48px;padding:0 12px;border-bottom:3px solid var(--c)}
+.ped button i{width:12px;height:12px;border-radius:50%;border:2px solid var(--mute)}.ped button b{font-size:16px;font-weight:750}.ped button span{font-size:13px;font-weight:600;color:var(--mute)}
+.ped.on button{background:var(--c);color:#fff}.ped.on button i{background:#fff;border-color:#fff}.ped.on button span{color:#fff}
+.ped p{font-size:14px;line-height:1.4;color:var(--mute);padding:0 12px}
+.ped label{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;align-items:center;font-size:14px;font-weight:600;padding:0 12px;min-height:32px}.ped select{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:14px;padding:0 6px;width:100%}.ped input{width:100%}
+.kn{display:grid;grid-template-columns:78px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:15px;font-weight:600;min-height:36px}.kn output{text-align:right;font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:90px;align-items:end}.days i{background:var(--hot);border-radius:3px 3px 0 0;min-height:2px}
 .big{font-size:34px;font-weight:800;line-height:1.1}
@@ -158,23 +167,24 @@ html[lang=en] .dz::after{content:"Drop your tab here"}
 </style>
 <aside id="panel" aria-label="Apprendre"><div id="tabs" role="tablist"></div><div id="body"></div></aside>
 </div>
-<script src="lib/three.min.js?v=20261231"></script>
-<script src="i18n.js?v=20261231"></script>
+<script src="lib/three.min.js?v=20270101"></script>
+<script src="i18n.js?v=20270101"></script>
 <script>try{const l=localStorage.getItem('sw_lang');if(l=='fr'||l=='en'){LANG=l;document.documentElement.lang=l;}}catch(e){}
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(b)try{localStorage.setItem('sw_lang',b.dataset.lang);}catch(x){}});</script>
-<script src="handmesh.js?v=20261231"></script>
-<script src="hand.js?v=20261231"></script>
-<script src="guitar.js?v=20261231"></script>
-<script src="pose.js?v=20261231"></script>
-<script src="audio.js?v=20261231"></script>
-<script src="data.js?v=20261231"></script>
-<script src="songs.js?v=20261231"></script>
-<script src="styles.js?v=20261231"></script>
-<script src="content.js?v=20261231"></script>
-<script src="bass.js?v=20261231"></script>
-<script src="scene.js?v=20261231"></script>
-<script src="player.js?v=20261231"></script>
-<script src="zone.js?v=20261231"></script>
-<script src="ui.js?v=20261231"></script>
+<script src="handmesh.js?v=20270101"></script>
+<script src="hand.js?v=20270101"></script>
+<script src="guitar.js?v=20270101"></script>
+<script src="pose.js?v=20270101"></script>
+<script src="audio.js?v=20270101"></script>
+<script src="data.js?v=20270101"></script>
+<script src="songs.js?v=20270101"></script>
+<script src="styles.js?v=20270101"></script>
+<script src="content.js?v=20270101"></script>
+<script src="bass.js?v=20270101"></script>
+<script src="fx.js?v=20270101"></script>
+<script src="scene.js?v=20270101"></script>
+<script src="player.js?v=20270101"></script>
+<script src="zone.js?v=20270101"></script>
+<script src="ui.js?v=20270101"></script>
 </body>
 </html>
