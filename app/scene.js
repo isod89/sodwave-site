@@ -42,8 +42,9 @@ function showMarks(list) { W.pool.forEach((m, i) => { const a = list[i]; m.visib
 /* ---- main droite, dans son repère miroir (x' = -x) ---- */
 const rhF = V3(.56, .76, -.33).normalize(), rhD0 = V3(.16, .22, .96);
 const rhQ = (roll, F = rhF, D0 = rhD0) => { const D = D0.clone().addScaledVector(F, -D0.dot(F)).normalize(), L = D.clone().cross(F); const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(L, D, F)); return roll ? q.premultiply(new THREE.Quaternion().setFromAxisAngle(F, roll)) : q; };
-// posture de slap cherchée par calcul : pouce presque droit, poignet peu plié, paume vers les cordes
-const SLP = (() => { const F = V3(.7455, .659, .0998).normalize(), D = V3(.4389, -.5981, .6706); D.addScaledVector(F, -D.dot(F)).normalize(); return { p: V3(-2.945, -.117, 7.039), arm: V3(-.72, -.6, .3).normalize(), q: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(D.clone().cross(F), D, F)) }; })();
+// posture de slap cherchée par calcul d'après les méthodes : c'est le côté de l'articulation du pouce qui frappe, au-dessus de la dernière frette,
+// pouce tendu et presque parallèle aux cordes, poignet dans l'axe ; ud = direction de la dernière phalange, p = paume par rapport au point d'impact
+const SLP = (() => { const F = V3(0.8926, 0.4508, 0).normalize(), D = V3(0.391, -0.7743, 0.4976); D.addScaledVector(F, -D.dot(F)).normalize(); return { p: V3(-0.625, 0.9844, 4.6534), ud: V3(0.9829, 0.1817, 0.0297).normalize(), arm: V3(-.74, -.6, .3).normalize(), q: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(D.clone().cross(F), D, F)) }; })();
 function rightHand(o) { // o : {mode, y, z, x, fl:[4], th}
   const H = W.H;
   if (o.mode == 'pick') {
@@ -55,13 +56,13 @@ function rightHand(o) { // o : {mode, y, z, x, fl:[4], th}
   } else if (o.mode == 'tap') {
     const F = V3(.3, .9, -.35).normalize(), q = rhQ(0, F, V3(.1, .3, .95)), x = -o.x, y = o.y, p = V3(x - 1.5, y - 5.2, 4.6), L = V3(1, 0, 0).applyQuaternion(q);
     const tips = [V3(x + 2.0, y - .9, 2.4), V3(x, y, .72 + o.z), V3(x - 2.0, y - .6, 2.3), V3(x - 3.6, y - 1.4, 2.6)]; H.pose(p, q, tips, V3(x + 3.2, y - 4.6, 1.6), V3(.4, 0, 1).normalize(), V3(-.5, -.8, .35)); W.pick.visible = false;
-  } else if (o.mode == 'bass') { // pouce posé sur le micro, index et majeur en alternance
+  } else if (o.mode == 'bass') { // pouce posé sur le micro, ou sur la corde grave quand on joue les cordes aiguës (il l'étouffe) ; index et majeur en alternance, buté sur la corde voisine
     const x = -o.x, F = V3(.3, .84, -.46).normalize(), q = rhQ(0, F, V3(.12, .46, .88)), p = V3(x - .5, o.hy * .55 - 4.9, 5.3), c = o.tips;
-    H.pose(p, q, [V3(x + 1.0, c[0][0], c[0][1]), V3(x - 1.05, c[1][0], c[1][1]), V3(x - 3.0, o.hy * .5 + .1, 2.5), V3(x - 4.5, o.hy * .5 - .7, 3.1)], V3(x + 3.6, strY(NS, o.x) - 1.0, .5), V3(.35, -.35, .9).normalize(), V3(-.62, -.7, .36)); W.pick.visible = false;
+    H.pose(p, q, [V3(x + 1.0, c[0][0], c[0][1]), V3(x - 1.05, c[1][0], c[1][1]), V3(x - 3.0, o.hy * .5 + .1, 2.5), V3(x - 4.5, o.hy * .5 - .7, 3.1)], V3(x + 3.6, strY(NS, o.x) - 1.0, .5).lerp(V3(x + 3.3, strY(NS, o.x) - .3, 1.18), o.ta || 0), V3(.35, -.35, .9).normalize(), V3(-.62, -.7, .36)); W.pick.visible = false;
   } else if (o.mode == 'slap') { // pouce droit : c'est l'avant-bras qui pivote et fait rebondir le pouce ; l'index en crochet tire les cordes aiguës
-    const C = V3(-o.x, o.ty, .98), p0 = C.clone().add(SLP.p), o0 = p0.clone().sub(HAND.mcp[1].clone().applyQuaternion(SLP.q)), R = new THREE.Quaternion().setFromAxisAngle(SLP.arm, .5 * o.lift), tw = v => v.clone().sub(o0).applyQuaternion(R).add(o0);
+    const C = V3(-o.x, o.ty, 1.12), p0 = C.clone().add(SLP.p), o0 = p0.clone().sub(HAND.mcp[1].clone().applyQuaternion(SLP.q)), R = new THREE.Quaternion().setFromAxisAngle(SLP.arm, .5 * o.lift), tw = v => v.clone().sub(o0).applyQuaternion(R).add(o0);
     const q = R.clone().multiply(SLP.q), p = tw(p0), hk = (k, d, f) => V3(0, -d, f).applyQuaternion(q).add(HAND.mcp[k].clone().sub(HAND.mcp[1]).applyQuaternion(q)).add(p);
-    H.pose(p, q, [hk(0, 5.2, 3.6).lerp(V3(-o.x - .2, o.iy, o.iz), o.pk), hk(1, 5.3, 2.7), hk(2, 5, 2.2), hk(3, 4, 1.9)], tw(C), HAND.th.n[2].clone().applyQuaternion(q), SLP.arm); W.pick.visible = false;
+    H.pose(p, q, [hk(0, 5.2, 3.6).lerp(V3(-o.x - .2, o.iy, o.iz), o.pk), hk(1, 5.3, 2.7), hk(2, 5, 2.2), hk(3, 4, 1.9)], tw(C.clone().addScaledVector(SLP.ud, HAND.th.len[2])), HAND.th.n[2].clone().applyQuaternion(q), SLP.arm); W.pick.visible = false;
   } else {
     const x = -(o.x - 1.5), F = V3(.42, .72, -.38).normalize(), q = rhQ(0, F, V3(.1, .42, .9)), p = V3(x - .6, -2.7, 5.2), f = o.fl;
     const yy = s => strY(s, 54), tips = [V3(x + 1.5, yy(3) - f[0] * .9, .68 + f[0] * .8), V3(x + .1, yy(2) - f[1] * .9, .68 + f[1] * .8), V3(x - 1.4, yy(1) - f[2] * .9, .66 + f[2] * .8), V3(x - 3.0, yy(1) - .3, 1.6)];

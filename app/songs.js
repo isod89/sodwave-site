@@ -12,14 +12,43 @@ function fingerChord(ns, open = []) {
   // forme du ré (deux notes dans une case, la troisième juste derrière) et la à vide : un doigt par note, pas de barré
   const solo = low.length == 2 && F.length <= 4 && (!adj ? F.some(n => n.s > a && n.s < b && n.f == mn + 1) : open.includes(a - 1));
   if (low.length > 1 && free && !solo && (F.length > 4 || F.length > low.length || low.length == 2 && adj && F.length == 2 || low.length > 3 || low.length == 3 && adj && (b == 6 || mn > 4))) { sh[1] = { s: a, f: mn, s2: b }; low.forEach(n => g[n.s] = 1); rest = F.filter(n => n.f > mn); next = 2; }
+  // position ouverte avec une ou deux notes : index case 1, majeur case 2, annulaire case 3
+  const base = open.length && F.length < 3 && mn < 4 && mx < 5 ? 1 : mn;
   for (let i = 0; i < rest.length; i++) {
-    const n = rest[i], left = rest.length - i - 1; let k = Math.max(next, Math.min(n.f - mn + 1, 4 - left)); if (k > 4) { const p = rest[i - 1]; if (p && p.f == n.f && Math.abs(p.s - n.s) == 1) { const q = sh[g[p.s]]; q.s2 = Math.max(q.s2 || q.s, n.s); q.s = Math.min(q.s, n.s); g[n.s] = g[p.s]; continue; } return null; }
+    const n = rest[i], left = rest.length - i - 1; let k = Math.max(next, Math.min(n.f - base + 1, 4 - left)); if (k == 3 && next < 3 && left == 1 && rest[i + 1].f - n.f > 1 && n.f - mn < 3) k = 2; if (k > 4) { const p = rest[i - 1]; if (p && p.f == n.f && Math.abs(p.s - n.s) == 1) { const q = sh[g[p.s]]; q.s2 = Math.max(q.s2 || q.s, n.s); q.s = Math.min(q.s, n.s); g[n.s] = g[p.s]; continue; } return null; }
     g[n.s] = k; sh[k] = { s: n.s, f: n.f }; next = k + 1;
   }
   const k0 = Math.min(...Object.values(g)); return { g, sh, pos: Math.max(1, mn - k0 + 1) };
 }
 const chordName = ns => { const pcs = [...new Set(ns.map(n => (TUNE[n.s] + n.f) % 12))], bass = (Math.min(...ns.map(n => TUNE[n.s] + n.f))) % 12; if (pcs.length < 2) return null; let best = null; for (const r of [bass, ...pcs]) for (const q in QUAL) { const w = QUAL[q][2].map(i => (r + i) % 12); if (!pcs.every(p => w.includes(p))) continue; const miss = w.filter(p => !pcs.includes(p)).length; if (miss > (w.length > 3 ? 1 : 0)) continue; const sc = miss * 2 + (r == bass ? 0 : 1.5) + w.length * .1; if (!best || sc < best.sc) best = { sc, r, q }; } return best; };
 function mkC(ns, sh, pos) { const k = chordName(ns); if (!k) return null; const fr = [null, null, null, null, null, null], fg = [0, 0, 0, 0, 0, 0]; ns.forEach(n => { fr[6 - n.s] = n.f; fg[6 - n.s] = n.g || 0; }); return { root: k.r, q: k.q, fr, fg, sh, pos, tag: '', name: ANG[k.r] + QUAL[k.q][1], fr_name: NOTES[k.r] + (k.q == 'maj' ? '' : ' ' + QUAL[k.q][0]), low: Math.max(...ns.map(n => n.s)) }; }
+
+// Mélodies : on choisit ensemble la position de la main et le doigt (programmation dynamique).
+// Règles des méthodes : un doigt par case ; jamais le même doigt qui saute de case sans glissé ; hammer et pull avec deux doigts ;
+// bend à l'annulaire, soutenu par les autres ; pas d'écart de cinq cases en bas du manche ; basse en 1-2-4 sous la case 5.
+function melFing(ev, done, bs, keep = 1.3) {
+  const M = 21, idx = []; ev.forEach((e, i) => { if (e.n.some(n => n.f > 0) && !e.tap && !/t/.test(e.n[0].x)) idx.push(i); }); if (!idx.length) return;
+  const cand = (e, i) => { const n = e.n.find(n => n.f > 0), f = n.f, C = [], add = (p, g, c) => { if (p < 1 || p > M) return; if (n.g && g != n.g) c += keep; if (/[bd]/.test(n.x)) c += bs ? 0 : [0, 1.1, .5, 0, .5][g]; if (/~/.test(n.x) && g == 4) c += .2; C.push({ p, g, c, f, s: n.s, x: n.x }); };
+    if (done[i]) { const g = Math.max(...e.n.map(n => n.g || 0), 1); return [{ p: clamp(e.pos, 1, M), g, c: 0, f, s: n.s, x: n.x, k: 1 }]; }
+    for (let p = Math.max(1, f - 4); p <= Math.min(M, f + 1); p++) { const o = f - p;
+      if (o == -1) add(p, 1, 1.2);
+      else if (bs && p < 5) { if (o < 3) add(p, [1, 2, 4][o], 0); if (o == 2) add(p, 3, [0, 9, 1.6, .7, .4][p]); if (o == 3) add(p, 4, [0, 2.4, 1.5, .9, .6][p]); }
+      else if (o < 4) add(p, o + 1, 0); else add(p, 4, (p < 5 ? 2.8 : p < 9 ? 1.5 : .9) + (bs ? 1 : 0)); }
+    return C.length ? C : [{ p: clamp(f, 1, M), g: 1, c: 0, f, s: n.s, x: n.x }]; };
+  let prev = null; const S = idx.map((i, k) => { const cs = cand(ev[i], i), gap = k ? ev[i].t - ev[idx[k - 1]].t : 4, q = gap < .3 ? 1.6 : gap > 1.5 ? .6 : 1;
+    cs.forEach(b => { b.m = b.c; if (!prev) return; let best = 1e18; prev.forEach(a => { const D = Math.abs(b.p - a.p), sl = /\//.test(b.x) && a.s == b.s, df = a.f != b.f; let c = D ? (.45 + D * .22) * q * (sl ? .2 : 1) : 0;
+      if (a.k && b.k) c = 0; else if (sl) { if (a.g != b.g) c += 1.8; } else if (a.g == b.g && df) c += (a.s == b.s && /[hp]/.test(b.x) ? 9 : a.s == b.s ? 2.6 : 2.2) * (gap >= 3 ? .3 : gap >= 1.5 ? .6 : 1); else if (a.g != b.g && !df && a.s == b.s) c += .8 * q; else if (a.g == b.g && a.s != b.s) c += .12;
+      if (/[hp]/.test(b.x) && a.s == b.s && (b.f - a.f) * (b.g - a.g) <= 0) c += 7; else if (a.s == b.s && df && (b.f - a.f) * (b.g - a.g) < 0) c += .25;
+      if (a.m + c < best) { best = a.m + c; b.b = a; } }); b.m += best; }); prev = cs; return cs; });
+  let z = S[S.length - 1].reduce((a, b) => b.m < a.m ? b : a); for (let k = idx.length - 1; k >= 0; k--) { const e = ev[idx[k]]; if (!done[idx[k]]) { const n = e.n.find(n => n.f > 0); n.g = z.g; e.sh = null; e.pos = z.p; } z = z.b; }
+}
+// Exercices écrits à la main ou générés : mêmes règles, en gardant le doigté d'origine quand il est bon
+function polish(it, keep) {
+  if (it.marks || it.hold || it.song || !it.ev || !it.ev.length) return it; const ev = it.ev, done = ev.map(e => !!(e.c || e.held || e.tap || /t/.test(e.n[0].x) || e.strum || e.n.filter(n => n.f > 0).length > 1 || e.n.some(n => /o/.test(n.x))));
+  // hammer ou pull de quatre cases en bas du manche : trop grand pour une main, on attaque la note
+  ev.forEach((e, i) => { const n = e.n[0], a = i && ev[i - 1].n[0]; if (a && a.f && n.f && /[hp]/.test(n.x) && a.s == n.s && !/t/.test(a.x) && Math.abs(a.f - n.f) > 3 && Math.min(a.f, n.f) < 9) n.x = n.x.replace(/[hp]/g, ''); });
+  melFing(ev, done, it.ns || 0, keep); let lp = 1; const f0 = ev.find(e => e.n.some(n => n.f > 0)); if (f0) lp = f0.pos; ev.forEach((e, i) => { if (done[i] || e.n.some(n => n.f > 0)) lp = e.pos; else e.pos = lp; if (!done[i]) e.sh = null; }); return finish(it);
+}
 
 // bs : nombre de cordes de la basse (0 pour une guitare). Sous la case 5, la basse se joue 1-2-4 : trois cases par main.
 function finger(ev, bs) {
@@ -33,12 +62,7 @@ function finger(ev, bs) {
     for (; j < N && ev[j].t < t0 + 4; j++) { const e = ev[j]; if (e.tap || e.n.some(n => /[hp\/bdx]/.test(n.x)) || e.n.length == 1 && e.n[0].s == prev && j > i) break; if (e.n.some(n => on[n.s] != null && on[n.s] != n.f)) break; const tr = { ...on }; e.n.forEach(n => tr[n.s] = n.f); const L = Object.keys(tr).map(s => ({ s: +s, f: tr[s] })), r = fingerChord(L, L.filter(n => !n.f).map(n => n.s)); if (!r || L.filter(n => n.f).length && Math.max(...L.map(n => n.f)) - Math.min(...L.filter(n => n.f).map(n => n.f)) > 3) break; Object.assign(on, tr); best = r; prev = e.n.length == 1 ? e.n[0].s : 0; }
     if (best && j - i >= 3 && Object.keys(on).length >= 3 && Object.values(on).some(f => f > 0)) { const all = Object.keys(on).map(s => ({ s: +s, f: on[s], g: best.g[s] || 0 })), c = mkC(all, best.sh, best.pos); for (let k = i; k < j; k++) { ev[k].n.forEach(n => n.g = 0); lock(k, best); if (c) { ev[k].c = c; } ev[k].held = 1; } i = j; } else i++;
   }
-  // 3. mélodies : programmation dynamique sur la position de la main
-  const idx = []; ev.forEach((e, i) => { if (e.n.some(n => n.f > 0) && !e.tap) idx.push(i); }); const M = 21; let cost = new Float64Array(M + 1).fill(0), back = [];
-  idx.forEach((i, k) => { const e = ev[i], n = e.n.find(n => n.f > 0), pv = k ? ev[idx[k - 1]] : null, pn = pv && pv.n.find(n => n.f > 0), nc = new Float64Array(M + 1).fill(1e9), bk = new Int8Array(M + 1), gap = pv ? e.t - pv.t : 4;
-    for (let p = 1; p <= M; p++) { let c; if (done[i]) c = p == clamp(e.pos, 1, M) ? 0 : 1e8; else if (bs && p < 5) { const o = n.f - p; c = o >= 0 && o <= 2 ? 0 : o == 3 ? .7 : o == -1 && p > 1 ? 1.2 : 1e8; } else { const o = n.f - p; c = o >= 0 && o <= 3 ? (n.g ? (n.g == o + 1 ? 0 : 3) : 0) : o == 4 ? .9 : o == -1 && p > 1 ? 1.2 : 1e8; if (/[bd]/.test(n.x) && o < 2) c += .5; if (/~/.test(n.x) && o == 3) c += .2; } if (c >= 1e8) { nc[p] = 1e9; continue; }
-      let b = 1e18, bi = 1; for (let q = 1; q <= M; q++) { const D = p - q, sl = pn && /\//.test(n.x) && pn.s == n.s && D == n.f - pn.f; const m = cost[q] + (D ? sl ? 0 : (.45 + Math.abs(D) * .22) * (gap < .3 ? 1.6 : gap > 1.5 ? .6 : 1) : 0); if (m < b) { b = m; bi = q; } } nc[p] = b + c; bk[p] = bi; } if (Math.min(...nc.subarray(1)) >= 1e9) { nc.fill(1); bk.forEach((_, z) => bk[z] = z); } cost = nc; back.push(bk); });
-  if (idx.length) { let p = 1; for (let q = 2; q <= M; q++) if (cost[q] < cost[p]) p = q; for (let k = idx.length - 1; k >= 0; k--) { const e = ev[idx[k]]; if (!done[idx[k]]) { const n = e.n.find(n => n.f > 0), g = bs && p < 5 ? [1, 2, 4, 4][clamp(n.f - p, 0, 3)] : clamp(n.f - p + 1, 1, 4); n.g = n.g || g; e.sh = null; e.pos = p; } p = back[k][p] || p; } }
+  melFing(ev, done, bs, 2.7);
   let lp = 1; const f0 = ev.find(e => e.pos > 0); if (f0) lp = f0.pos; ev.forEach(e => { if (e.pos > 0) lp = e.pos; else e.pos = lp; });
 }
 

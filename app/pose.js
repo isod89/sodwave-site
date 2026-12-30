@@ -14,10 +14,12 @@ const bodyD = (B, x, y, z) => -Math.min(x - B.x(y), y - B.y, z - B.z0, B.z1 - z)
 const backZ = (x, y) => -.55 - neckB(x) * Math.sqrt(Math.max(0, 1 - (y / halfW(Math.max(0, x))) ** 2));
 // points de peau de la paume, pris sur le vrai maillage, pour que rien ne traverse le manche
 const PALMP = (() => { let L; return () => { if (L) return L; const g = HandGeo.geo, P = g.attributes.position.array, I = g.attributes.skinIndex.array, w = g.attributes.skinWeight.array, C = []; for (let i = 0; i < P.length / 3; i += 3) { let q = 0; for (let k = 0; k < 4; k++) if (I[i * 4 + k] == 0) q += w[i * 4 + k]; if (q > .55) C.push([P[i * 3], P[i * 3 + 1], P[i * 3 + 2]]); } L = [C[0]]; const D = C.map(() => 1e9); while (L.length < 44) { const a = L[L.length - 1]; let b = 0; C.forEach((c, i) => { const d = (c[0] - a[0]) ** 2 + (c[1] - a[1]) ** 2 + (c[2] - a[2]) ** 2; if (d < D[i]) D[i] = d; if (D[i] > D[b]) b = i; }); L.push(C[b]); } return L; }; })();
-// avant-bras : du poignet vers le coude, qui reste sous le manche, du côté du corps ; le poignet ne casse jamais plus que ce qu'une vraie main permet
-const _e = V3(), _w = V3(), WMAX = .6;
+// avant-bras : du poignet vers le coude, sous le manche et près du buste. Le coude n'est pas fixe : comme un vrai joueur, on l'écarte
+// ou on le rentre de quelques centimètres pour garder le poignet dans l'axe. _w.x = flexion (+) ou extension (-), _w.y = déviation cubitale (+) ou radiale (-)
+const _e = V3(), _w = V3(), _wl = V3(), _wd = V3(), WMAX = .6;
 function armDir(p, q) {
-  _w.set(0, 0, 1).applyQuaternion(q); const o = HAND.mcp[1].clone().applyQuaternion(q).negate().add(p), a = _e.set(17 + .46 * p.x - o.x, 27 - o.y, -15 - o.z).normalize().clone(), f = _w.clone().negate(), g = a.angleTo(f); _w.g = g; return g > WMAX ? f.multiplyScalar(Math.sin(g - WMAX)).addScaledVector(a, Math.sin(WMAX)).normalize() : a;
+  const f0 = V3(0, 0, 1).applyQuaternion(q), L = _wl.set(1, 0, 0).applyQuaternion(q), D = _wd.set(0, 1, 0).applyQuaternion(q), o = HAND.mcp[1].clone().applyQuaternion(q).negate().add(p), ey = 27 - o.y, ez = -18 - o.z, x0 = 17 + .46 * p.x, ex = o.x - (ey * L.y + ez * L.z) / Math.max(.5, L.x), a = _e.set(x0 + 8 * Math.tanh((ex - x0) / 8) - o.x, ey, ez).normalize().clone();
+  const f = f0.clone().negate(), g = a.angleTo(f), r = g > WMAX ? f.multiplyScalar(Math.sin(g - WMAX)).addScaledVector(a, Math.sin(WMAX)).normalize() : a; _w.g = g; const c = -a.dot(f0); _w.x = Math.atan2(-a.dot(D), c); _w.y = Math.atan2(a.dot(L), c); return r;
 }
 const SEG = [[0, .35, 0], [0, .7, 1], [1, 0, 1], [1, .5, 2], [2, 0, 2], [2, .5, 3]];
 const poseCache = new Map(), _b = V3(), SF = [];
@@ -47,7 +49,7 @@ function lhPose(shape, pos, refS = 3) {
       W.push(1);
     } else { const c = Math.max(1, pos + ext[g]); let x = fretX(c) - Math.min(1.1, (fretX(c) - fretX(c - 1)) * .4); if (used.length) { const lo = used.filter(u => u < g).pop(), hi = used.find(u => u > g), X = u => fretX(shape[u].f) - .8, w = clamp((fretX(c) - fretX(c - 1)) * .95, 2, 2.9); x = lo && hi ? X(lo) + (X(hi) - X(lo)) * (g - lo) / (hi - lo) : lo ? X(lo) + (g - lo) * w : X(hi) - (hi - g) * w; } T.push(V3(x, clamp(yr + .35, .2 - SA, SA + .3) , 1.75 + (g == 4 ? .25 : 0))); W.push(.22); B.push(null); }
   }
-  const mx = (T[1].x + T[2].x) / 2, barre = B.find(b => b), BB = BODYB[W0.kind], PP = PALMP(), H = HAND.th, tl = H.len[0] + H.len[1] + H.len[2], tx0 = (T[0].x + T[1].x) / 2 + .1, free = mx > (W0.kind == 'aco' ? 33 : SCALE * .6), hd = (x, y, z, r) => { const d = neckD(x, y, z) - r; return d < 0 ? d * d : 0; }, bd = (x, y, z, r) => { const d = bodyD(BB, x, y, z) - r; return d < 0 && x > BB.m - r ? d * d * 4 : 0; };
+  const mx = (T[1].x + T[2].x) / 2, barre = B.find(b => b), BB = BODYB[W0.kind], PP = PALMP(), H = HAND.th, tl = H.len[0] + H.len[1] + H.len[2], tx0 = (T[0].x + T[1].x) / 2 + .1, free = mx > (W0.kind == 'aco' ? 30 : SCALE * .6), hd = (x, y, z, r) => { const d = neckD(x, y, z) - r; return d < 0 ? d * d : 0; }, bd = (x, y, z, r) => { const d = bodyD(BB, x, y, z) - r; return d < 0 && x > BB.m - r ? d * d * (free ? 14 : 4) : 0; };
   const f = v => {
     const q = qEuler(v[3], v[4], v[5]), L = V3(1, 0, 0).applyQuaternion(q), D = V3(0, 1, 0).applyQuaternion(q), F = V3(0, 0, 1).applyQuaternion(q), p = V3(v[0], v[1], v[2]), org = HAND.mcp[1].clone().applyQuaternion(q).multiplyScalar(-1).add(p); let c = 0;
     for (let i = 0; i < 4; i++) {
@@ -61,14 +63,14 @@ function lhPose(shape, pos, refS = 3) {
     }
     for (let i = 0; i < 3; i++) c += clash(SF[i], SF[i + 1], i) * (W[i] == 1 && W[i + 1] == 1 ? 5 : 9);
     const ox = org.x, oy = org.y, oz = org.z; for (const a of PP) { const x = L.x * a[0] + D.x * a[1] + F.x * a[2] + ox, y = L.y * a[0] + D.y * a[1] + F.y * a[2] + oy, z = L.z * a[0] + D.z * a[1] + F.z * a[2] + oz; c += (hd(x, y, z, .1) + bd(x, y, z, .1)) * 10; }
-    const arm = armDir(p, q); c += Math.max(0, _w.g - .4) ** 2 * 1.6; for (let k = 0; k < 4; k++) { const x = ox + arm.x * k * 4, y = oy + arm.y * k * 4, z = oz + arm.z * k * 4, r = 2.2 + k * .55; c += (hd(x, y, z, r) + bd(x, y, z, r)) * 5; }
+    const arm = armDir(p, q); c += Math.max(0, _w.g - .4) ** 2 * (free ? 1.6 : 3) + (free ? 2.7 : 9) * (Math.max(0, -_w.x - .3) ** 2 + Math.max(0, _w.x - .4) ** 2 + Math.max(0, _w.y - .14) ** 2 + Math.max(0, -_w.y - .22) ** 2); for (let k = 0; k < 4; k++) { const x = ox + arm.x * k * 4, y = oy + arm.y * k * 4, z = oz + arm.z * k * 4, r = 2.2 + k * .55; c += (hd(x, y, z, r) + bd(x, y, z, r)) * 5; }
     // pouce : pulpe au dos du manche, presque tendu, en face de l'index et du majeur
     const tx = v[6], ty = v[7], tz = backZ(tx, ty) - .76, C = _b.copy(H.cmc).applyQuaternion(q).add(org), dx = tx - C.x, dy = ty - C.y, dz = tz - C.z, ds = Math.hypot(dx, dy, dz), ra = ds / tl, kt = free ? .25 : 1; c += (Math.max(0, ra - .97) ** 2 * 260 + Math.max(0, .93 - ra) ** 2 * 60) * kt + (tx - tx0) ** 2 * .1 + (ty - .1) ** 2 * .22 + Math.max(0, Math.abs(ty) - 1.2) ** 2 * 6 + Math.max(0, tx - (BB.m - 1.5)) ** 2 * 3;
     for (let k = 0; k < 3; k++) { const t = .3 + k * .22; c += hd(C.x + dx * t, C.y + dy * t, C.z + dz * t, 1.02 - k * .08) * 16; }
     const dr = H.dir.clone().applyQuaternion(q), an = Math.acos(clamp((dr.x * dx + dr.y * dy + dr.z * dz) / ds, -1, 1)); c += Math.max(0, an - .6) ** 2 * 1.5;
-    c += (v[0] - mx + .2) ** 2 * .03 + (v[3] - .5) ** 2 * .35 + (v[4] + .12) ** 2 * 1.1 + v[5] ** 2 * 1.4 + (v[1] - 4.2) ** 2 * .02 + (v[2] - .6) ** 2 * .02; return c;
+    c += (v[0] - mx + .2) ** 2 * .03 + (v[3] - (free ? .5 : .7)) ** 2 * .35 + (v[4] + .12) ** 2 * 1.1 + v[5] ** 2 * 1.4 + (v[1] - 4.2) ** 2 * .02 + (v[2] - .6) ** 2 * .02; return c;
   };
-  let best = null; for (const s of [[mx, 4.8, .6, .5, -.12, 0], [mx, 5.4, -1, .15, -.2, 0], [mx + 1, 5.4, .8, .9, -.35, .1], ...(free ? [[mx - 2, 6, 2.2, .7, .25, 0], [mx - 1.5, 7, .6, .2, .2, 0], [mx - 2.5, 5.6, 0, .4, .35, 0], [mx - 2.5, 5.6, 0, .4, -.5, 0]] : [])]) {
+  let best = null; for (const s of [[mx, 4.8, .6, .5, -.12, 0], [mx, 5.4, -1, .15, -.2, 0], [mx + 1, 5.4, .8, .9, -.35, .1], ...(free ? [[mx - 2, 6, 2.2, .7, .25, 0], [mx - 1.5, 7, .6, .2, .2, 0], [mx - 2.5, 5.6, 0, .4, .35, 0], [mx - 2.5, 5.6, 0, .4, -.5, 0], [mx - 3.5, 6.4, 3.2, .1, .1, 0], [mx - 5, 5.2, 2.4, .2, .55, 0], [mx - 1, 6.8, 3.6, -.1, -.2, 0]] : [])]) {
     let v = s.concat(tx0, 0), c = f(v), st = [.8, .8, .8, .25, .2, .15, .8, .5]; for (let k = 0; k < 44; k++) { let imp = false; for (let i = 0; i < 8; i++) for (const sg of [1, -1]) { const u = v.slice(); u[i] += sg * st[i]; const d = f(u); if (d < c) { c = d; v = u; imp = true; break; } } if (!imp) st = st.map(x => x * .5); if (st[0] < .02) break; }
     if (!best || c < best.c) best = { c, v };
   }
